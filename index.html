@@ -374,7 +374,7 @@
       transform: translate(-50%, -50%);
       z-index: 30;
       width: 39%;
-      height: 11%;
+      height: 13%;
       transition:
         width 600ms cubic-bezier(0.16, 1, 0.3, 1),
         height 600ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -643,7 +643,7 @@
       >
         <svg class="w-8 h-8 aspect-square shrink-0 text-white group-hover:text-[#00E5FF] transition-colors" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-          <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+          <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
         </svg>
         <span class="font-display font-bold text-lg sm:text-xl tracking-[0.13em] text-white group-hover:text-[#00E5FF] transition-colors">
           OPERAE VIS
@@ -716,7 +716,7 @@
             >
               <svg class="w-7 h-7 sm:w-8 sm:h-8 aspect-square text-white group-hover:text-[#00E5FF] transition-colors shrink-0" viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-                <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+                <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
               </svg>
               <span id="home-quorum-val" class="font-display font-bold text-3xl sm:text-4xl tracking-[0.04em] text-white group-hover:text-[#00E5FF] transition-colors">999</span>
             </button>
@@ -779,7 +779,7 @@
                   <div class="flex items-center gap-1 font-mono-opvs text-[11px] sm:text-sm font-bold text-[#00E5FF] shrink-0 select-none">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 aspect-square shrink-0" viewBox="0 0 200 200" aria-hidden="true">
                       <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-                      <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+                      <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
                     </svg>
                     <span>://OPVS&gt;</span>
                     <span class="block-cursor" aria-hidden="true"></span>
@@ -832,7 +832,7 @@
                   <span>CLAIM WAGE (</span>
                   <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200" aria-hidden="true">
                     <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-                    <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+                    <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
                   </svg>
                   <span>)</span>
                 </button>
@@ -885,7 +885,7 @@
           <span>CLICK</span>
           <svg class="theta-sym w-3.5 h-3.5 text-[#00E5FF]" viewBox="0 0 200 200" aria-hidden="true">
             <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-            <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+            <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
           </svg>
           <span>OR PRESS</span>
           <kbd class="px-1.5 py-0.5 bg-black border border-[#333333] text-white text-[10px]">/</kbd>
@@ -927,7 +927,7 @@
             </div>
             <h2 class="font-display font-bold text-xl tracking-wide text-white">Kilowatt-Hour Equivalence</h2>
             <div class="p-3.5 bg-black border border-[#262626] font-mono-opvs text-xs sm:text-[13px] text-[#00E5FF] overflow-x-auto">
-              1 OPVS = <svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>1 = 1 kWh = 3.6 MJ = 1,000,000 µOPVS
+              1 OPVS = <svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>1 = 1 kWh = 3.6 MJ = 1,000,000 µOPVS
             </div>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
               One OPVS equals exactly <span class="font-mono-opvs text-white">3.6 MJ</span> of physical electrical energy (<span class="font-mono-opvs text-white">1 µOPVS = 3.6 J</span>). Storing all balances and task settlements internally as exact integer micro-OPVS (<span class="font-mono-opvs text-white">INT64</span>) guarantees zero floating-point drift across multi-year industrial operations.
@@ -965,7 +965,7 @@
             </div>
             <h2 class="font-display font-bold text-xl tracking-wide text-white">Closed-Site Conservation</h2>
             <div class="p-3.5 bg-black border border-[#262626] font-mono-opvs text-xs sm:text-[13px] text-[#00E676] overflow-x-auto">
-              η · E_substation = Σ <svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>_swap + ΔE_buffer + ε_drift
+              η · E_substation = Σ <svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>_swap + ΔE_buffer + ε_drift
             </div>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
               Rectifier-adjusted substation intake <span class="font-mono-opvs text-white">η · E_substation</span> continuously reconciles against total settled battery swap debits <span class="font-mono-opvs text-white">Σ Θ_swap</span> plus stationary BMS bay storage change <span class="font-mono-opvs text-white">ΔE_buffer</span> within tight meter tolerance <span class="font-mono-opvs text-white">ε_drift</span>.
@@ -993,7 +993,7 @@
                 <th class="py-3.5 px-4">Chromatic State</th>
                 <th class="py-3.5 px-4">Hex Token</th>
                 <th class="py-3.5 px-4">Physical Telemetry Trigger</th>
-                <th class="py-3.5 px-4">Quorum <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg> Vote</th>
+                <th class="py-3.5 px-4">Quorum <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg> Vote</th>
                 <th class="py-3.5 px-4">Autonomous Supervisor &amp; VLA Action</th>
               </tr>
             </thead>
@@ -1001,21 +1001,21 @@
               <tr>
                 <td class="py-3.5 px-4 font-display font-bold text-[#00E5FF] whitespace-nowrap">■ Cyan Optimal</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#00E5FF</td>
-                <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">balance ≥ <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>85 AND T ≤ 55°C</td>
+                <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">balance ≥ <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>85 AND T ≤ 55°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] font-semibold">1 Vote</td>
-                <td class="py-3.5 px-4 text-[#B0B0B0]">Full VLA checkpoint exploration; eligible M2M neighbor credit lender (<svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 tranches).</td>
+                <td class="py-3.5 px-4 text-[#B0B0B0]">Full VLA checkpoint exploration; eligible M2M neighbor credit lender (<svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>10.0 tranches).</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-display font-bold text-[#00E676] whitespace-nowrap">■ Green Healthy</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#00E676</td>
-                <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]"><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>45 ≤ balance &lt; <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>85 AND T ≤ 65°C</td>
+                <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]"><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>45 ≤ balance &lt; <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>85 AND T ≤ 65°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] font-semibold">1 Vote</td>
                 <td class="py-3.5 px-4 text-[#B0B0B0]">Nominal production cadence; participates in ≥12/16 Quorum VLA policy promotion.</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-display font-bold text-[#FFB300] whitespace-nowrap">■ Amber Warm</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#FFB300</td>
-                <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">0 &lt; balance &lt; <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>45 OR 65°C &lt; T ≤ 78°C</td>
+                <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">0 &lt; balance &lt; <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>45 OR 65°C &lt; T ≤ 78°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] font-semibold">1 Vote</td>
                 <td class="py-3.5 px-4 text-[#B0B0B0]">Conservation mode: peak joint torque τ² capped −18%, geodesic trajectory smoothing, priority BMS bay queue.</td>
               </tr>
@@ -1092,7 +1092,7 @@
             <div class="font-mono-opvs text-xs text-[#FFB300] font-semibold">03 · THE METABOLISM</div>
             <h3 class="font-display font-bold text-lg text-white">OPVS v3.0 Thermodynamic Ledger</h3>
             <p class="text-sm text-[#A6A6A6] leading-relaxed">
-              Substation busbar meter closure, hardware-bound Ed25519 robot wallets, and autonomous <svg class="theta-sym w-3 h-3 text-[#00E5FF]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 neighbor M2M peer credit rescue.
+              Substation busbar meter closure, hardware-bound Ed25519 robot wallets, and autonomous <svg class="theta-sym w-3 h-3 text-[#00E5FF]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>10.0 neighbor M2M peer credit rescue.
             </p>
           </div>
         </div>
@@ -1126,7 +1126,7 @@
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl text-white">Hard Safety Orthogonality (Safety Envelope ⊥ Economic Objective)</h3>
             <p class="text-sm text-[#CCCCCC] leading-relaxed">
-              No <svg class="theta-sym w-3.5 h-3.5 text-[#00E5FF]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg> wage or task bounty can ever override kinematic bounds, ISO force/torque ceilings, dynamic human-separation zones, or hardware E-stops. Economic pressure operates strictly inside the certified hardware PLC safety envelope to shape efficiency and checkpoint promotion.
+              No <svg class="theta-sym w-3.5 h-3.5 text-[#00E5FF]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg> wage or task bounty can ever override kinematic bounds, ISO force/torque ceilings, dynamic human-separation zones, or hardware E-stops. Economic pressure operates strictly inside the certified hardware PLC safety envelope to shape efficiency and checkpoint promotion.
             </p>
           </article>
 
@@ -1188,9 +1188,9 @@
               <div class="flex items-center justify-between font-mono-opvs text-xs">
                 <label for="slider-task-gross" class="text-[#B0B0B0] inline-flex items-center gap-1">
                   <span>1. TASK OUTPUT VALUE (</span>
-                  <svg class="theta-sym w-3 h-3 text-[#00E676]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>
+                  <svg class="theta-sym w-3 h-3 text-[#00E676]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>
                   <span>1.0–</span>
-                  <svg class="theta-sym w-3 h-3 text-[#00E676]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>
+                  <svg class="theta-sym w-3 h-3 text-[#00E676]" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>
                   <span>15.0)</span>
                 </label>
                 <span id="slider-task-gross-val" class="text-[#00E676] font-bold text-sm"></span>
@@ -1252,7 +1252,7 @@
                 <span id="vla-calc-wear" class="text-[#FFB300]"></span>
               </div>
               <div class="pt-2.5 border-t border-[#262626] flex items-baseline justify-between">
-                <span class="text-white font-semibold">Net Margin (Δ<svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>)</span>
+                <span class="text-white font-semibold">Net Margin (Δ<svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>)</span>
                 <div class="text-right">
                   <div id="vla-calc-net" class="text-xl font-bold"></div>
                   <div id="vla-calc-micro" class="text-[11px] text-[#777777]"></div>
@@ -1418,7 +1418,7 @@
                   type="button"
                   class="px-2.5 py-2 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
                 >
-                  <span>+</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>6 TASK REWARD</span>
+                  <span>+</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg><span>6 TASK REWARD</span>
                 </button>
 
                 <button
@@ -1426,7 +1426,7 @@
                   type="button"
                   class="px-2.5 py-2 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
                 >
-                  <span>−</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>4 BATTERY SWAP</span>
+                  <span>−</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg><span>4 BATTERY SWAP</span>
                 </button>
 
                 <button
@@ -1502,7 +1502,7 @@
             >
               <span>M2M PEER RESCUE</span>
               <span class="font-mono-opvs text-[9px] opacity-85 inline-flex items-center gap-0.5">
-                +<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 CREDIT
+                +<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>10.0 CREDIT
               </span>
             </button>
 
@@ -1536,7 +1536,7 @@
               class="px-2 py-1.5 bg-black border border-[#333333] hover:border-white text-[#D4D4D4] hover:text-white font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors flex items-center justify-center gap-1"
             >
               <span>↺ RESET TO</span>
-              <svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>
+              <svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>
               <span>999</span>
             </button>
           </div>
@@ -1556,7 +1556,7 @@
                 KIRCHHOFF SUBSTATION OSCILLOSCOPE
               </span>
               <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-[#00E5FF]"></span>η·E_sub</span>
-              <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-[#00E676]"></span>Σ<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>+ΔE</span>
+              <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-[#00E676]"></span>Σ<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>+ΔE</span>
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -1604,7 +1604,7 @@
             <div class="inline-flex items-center gap-2.5">
               <svg class="w-8 h-8 aspect-square text-white shrink-0" viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-                <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+                <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
               </svg>
               <span class="font-mono-opvs text-xs uppercase tracking-[0.18em] text-[#00E5FF]">CANONICAL PROTOCOL SPECIFICATION VAULT</span>
             </div>
@@ -1671,13 +1671,13 @@
                 <tr>
                   <td class="py-3.5 px-4 font-display font-bold text-white whitespace-nowrap">Phase 2 · Endowed Loop</td>
                   <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] whitespace-nowrap">Days 16–45</td>
-                  <td class="py-3.5 px-4 text-[#B0B0B0]">Initialize canonical <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>999 fleet endowment across 16 cells; activate idempotent UUID task wage claims and Ed25519 BMS swap debits.</td>
+                  <td class="py-3.5 px-4 text-[#B0B0B0]">Initialize canonical <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>999 fleet endowment across 16 cells; activate idempotent UUID task wage claims and Ed25519 BMS swap debits.</td>
                   <td class="py-3.5 px-4 font-mono-opvs text-xs text-[#CCCCCC]">100% UUID Idempotency · &lt;100 ms Raft</td>
                 </tr>
                 <tr>
                   <td class="py-3.5 px-4 font-display font-bold text-white whitespace-nowrap">Phase 3 · Margin Switchback</td>
                   <td class="py-3.5 px-4 font-mono-opvs text-[#FFB300] whitespace-nowrap">Days 46–75</td>
-                  <td class="py-3.5 px-4 text-[#B0B0B0]">Randomized A/B shift switchback evaluating ≥12/16 Quorum VLA checkpoint promotion, M2M <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 neighbor rescue, and zero-halt Soft Bankruptcy rollback.</td>
+                  <td class="py-3.5 px-4 text-[#B0B0B0]">Randomized A/B shift switchback evaluating ≥12/16 Quorum VLA checkpoint promotion, M2M <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>10.0 neighbor rescue, and zero-halt Soft Bankruptcy rollback.</td>
                   <td class="py-3.5 px-4 font-mono-opvs text-xs text-[#CCCCCC]">Zero Unscheduled Line Halts</td>
                 </tr>
                 <tr>
@@ -1733,7 +1733,7 @@
       const MICRO = 1_000_000;
 
       function thetaSVG(sizeClass = 'w-[0.9em] h-[0.9em]', extraClass = '') {
-        return `<svg class="theta-sym ${sizeClass} ${extraClass}" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>`;
+        return `<svg class="theta-sym ${sizeClass} ${extraClass}" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor"/></svg>`;
       }
 
       function formatThetaHTML(micro, opts = {}) {
@@ -2501,7 +2501,7 @@
                 <div class="tile-theta-glyph w-[54px] h-[54px] sm:w-[68px] sm:h-[68px] lg:w-[72px] lg:h-[72px] xl:w-[82px] xl:h-[82px] shrink-0">
                   <svg width="100%" height="100%" viewBox="0 0 200 200" aria-hidden="true">
                     <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-                    <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+                    <rect x="61" y="87" width="78" height="26" rx="0" fill="currentColor" />
                   </svg>
                 </div>
               </div>
