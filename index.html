@@ -1,6 +1,3 @@
-
-index.html
-100 %
 <!DOCTYPE html>
 <html lang="en" class="dark bg-black text-white antialiased selection:bg-[#00E5FF] selection:text-black">
 <head>
@@ -520,25 +517,37 @@ index.html
     }
 
     /* ==========================================================================
-       6. STRICT 90-DEGREE ADAPTIVE ROBOT TILES (FIT 100% VIEWPORT ON DESKTOP)
+       6. STRICT 90-DEGREE HERO ROBOT TILES (ZERO OVERLAP · SWISS OLED PRECISION)
        ========================================================================== */
     .robot-tile-card {
-      min-height: 82px;
       background-color: #000000;
-      border: 1.5px solid #262626;
-      transition: border-color 140ms ease, opacity 140ms ease;
+      border: 1.5px solid #141414;
+      min-height: 112px;
+      transition: border-color 160ms ease, background-color 160ms ease, opacity 160ms ease;
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 640px) {
       .robot-tile-card {
-        min-height: 0;
-        height: 100%;
+        min-height: 126px;
+      }
+    }
+    @media (min-width: 1280px) {
+      .robot-tile-card {
+        min-height: 138px;
       }
     }
     .robot-tile-card:hover {
-      border-color: #666666;
+      border-color: #4A4A4A;
+      background-color: #050505;
+    }
+    .robot-tile-card:hover .tile-theta-glyph {
+      transform: scale(1.04);
+    }
+    .tile-theta-glyph {
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .robot-tile-card.is-selected {
       border: 2px solid #FFFFFF;
+      background-color: #000000;
     }
 
     @keyframes rescueFlash {
@@ -1292,138 +1301,138 @@ index.html
     </section>
 
     <!-- ========================================================================
-         VIEW 3: SIMULATOR (#00E676) — FULL-SCREEN FIT (ZERO SCROLL ON DESKTOP)
+         VIEW 3: SIMULATOR (#00E676) — HERO 4×4 THETA MATRIX + INSPECTOR ABOVE FOLD
          ======================================================================== -->
     <section
       id="panel-simulator"
       role="tabpanel"
-      class="hidden max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-2 lg:h-[calc(100vh-53px)] lg:overflow-hidden"
+      class="hidden max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-2.5 space-y-3"
     >
-      <div class="flex flex-col gap-2 lg:h-full">
+      <!-- ABOVE-THE-FOLD HERO WORKSPACE: MOTTO + 1/3 INSPECTOR + 2/3 HUGE THETA MATRIX + GOVERNANCE BAR -->
+      <div class="flex flex-col gap-2.5 lg:min-h-[calc(100vh-72px)]">
 
-        <!-- Compact Motto Crown Line -->
-        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0 border-b border-[#262626] pb-1.5">
-          <h1 class="font-display font-bold text-base sm:text-lg lg:text-xl tracking-[0.14em] uppercase text-white leading-none">
+        <!-- Motto Crown Line -->
+        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0 border-b border-[#262626] pb-2">
+          <h1 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl tracking-[0.14em] uppercase text-white leading-none">
             DIGNUS <span class="text-[#00E676]">OPERARIUS</span> MERCEDE <span class="text-[#00E5FF]">SVA</span>
           </h1>
-          <span class="font-mono-opvs text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7A7A7A]">
+          <span class="font-mono-opvs text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#7A7A7A]">
             4×4 OPUS MATRIX · OT-LAN RAFT RING
           </span>
         </div>
 
-        <!-- MAIN SPLIT (FLEX-1 MIN-H-0): LEFT 1/3 INSPECTOR + RIGHT 2/3 4×4 MATRIX -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:flex-1 lg:min-h-0 items-stretch">
+        <!-- MAIN SPLIT (FILLS PRIMARY VIEWPORT): LEFT 1/3 INSPECTOR + RIGHT 2/3 4×4 MATRIX -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:flex-1 items-stretch">
 
-          <!-- LEFT 1/3 (lg:col-span-4): Compact 1.5px #FFFFFF Unit Inspector -->
-          <aside class="lg:col-span-4 inspector-white-frame p-3 sm:p-3.5 flex flex-col justify-between gap-2.5 lg:min-h-0 lg:overflow-y-auto">
-            <!-- Unit Header -->
-            <div class="pb-2 border-b border-[#262626] space-y-1 shrink-0">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-baseline gap-2 min-w-0">
-                  <span id="insp-id" class="font-display font-bold text-xl xl:text-2xl text-white tracking-wider leading-none">R01</span>
-                  <span id="insp-wallet" class="font-mono-opvs text-[11px] text-[#9A9A9A] truncate">wlt_opus_r01</span>
+          <!-- LEFT 1/3 (lg:col-span-4): Clean 1.5px #FFFFFF Unit Inspector -->
+          <aside class="lg:col-span-4 inspector-white-frame p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-4">
+              <!-- Unit Header -->
+              <div class="pb-3 border-b border-[#262626] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-baseline gap-2.5 min-w-0">
+                    <span id="insp-id" class="font-display font-bold text-2xl xl:text-3xl text-white tracking-wider leading-none">R01</span>
+                    <span id="insp-wallet" class="font-mono-opvs text-xs text-[#9A9A9A] truncate">wlt_opus_r01</span>
+                  </div>
+                  <div id="insp-status-pill" class="px-2.5 py-1 font-mono-opvs text-[10px] font-bold shrink-0">
+                    OPTIMAL · 1 VOTE
+                  </div>
                 </div>
-                <div id="insp-status-pill" class="px-2 py-0.5 font-mono-opvs text-[10px] font-bold shrink-0">
-                  OPTIMAL · 1 VOTE
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span id="insp-role" class="font-display text-xs uppercase tracking-[0.08em] text-[#B0B0B0] truncate">Atlas 56-DoF Manipulator</span>
+                  <span id="insp-policy" class="font-mono-opvs text-[11px] px-2 py-0.5 bg-black border border-[#262626] text-[#00E5FF]">vla_gemini_3.4.2</span>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span id="insp-role" class="font-display text-[11px] uppercase tracking-[0.08em] text-[#B0B0B0] truncate">Atlas 56-DoF Manipulator</span>
-                <span id="insp-policy" class="font-mono-opvs text-[10px] px-1.5 py-0.5 bg-black border border-[#262626] text-[#00E5FF]">vla_gemini_3.4.2</span>
-              </div>
-            </div>
 
-            <!-- Compact 2-Column Telemetry Grid -->
-            <div class="grid grid-cols-2 gap-2 flex-1 content-start">
-              <!-- 1. Hardware Wallet Equity (Full Width) -->
-              <div class="col-span-2 p-2 bg-black border border-[#262626] flex items-center justify-between gap-2">
+              <!-- Bold Vertical Telemetry Readout Stack -->
+              <div class="space-y-3.5">
+                <!-- 1. Hardware Wallet Equity -->
                 <div>
-                  <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-[#00E5FF]">
+                  <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#00E5FF]">
                     HARDWARE WALLET EQUITY
                   </div>
-                  <div id="insp-theta-bal" class="font-mono-opvs font-bold text-lg xl:text-xl text-white leading-tight mt-0.5"></div>
-                </div>
-                <div class="text-right">
-                  <div id="insp-kwh-mj" class="font-mono-opvs text-[11px] xl:text-xs text-[#DCDCDC]">
-                    98.00 kWh · 352.8 MJ
+                  <div class="flex items-baseline justify-between gap-2 mt-0.5">
+                    <div id="insp-theta-bal" class="font-mono-opvs font-bold text-2xl text-white leading-tight"></div>
+                    <div id="insp-kwh-mj" class="font-mono-opvs text-xs xl:text-sm text-[#DCDCDC]">98.00 kWh · 352.8 MJ</div>
                   </div>
-                  <div id="insp-micro" class="font-mono-opvs text-[10px] text-[#8E8E8E]">
-                    98,000,000 µOPVS
+                  <div id="insp-micro" class="font-mono-opvs text-xs text-[#8E8E8E]">98,000,000 µOPVS</div>
+                </div>
+
+                <!-- 2. Battery Pack SoC -->
+                <div>
+                  <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#00E676]">
+                    BATTERY PACK SoC
+                  </div>
+                  <div class="flex items-center gap-3 mt-0.5">
+                    <span id="insp-soc-val" class="font-mono-opvs font-bold text-xl text-white leading-none">88%</span>
+                    <div class="flex-1 h-2.5 bg-black border border-[#333333] overflow-hidden">
+                      <div id="insp-soc-bar" class="h-full bg-[#00E676] transition-all duration-300" style="width: 88%"></div>
+                    </div>
+                  </div>
+                  <div class="font-mono-opvs text-xs text-[#9E9E9E] mt-0.5">5.0 kWh Hot-Swap Pack</div>
+                </div>
+
+                <!-- 3. Net Shift Flux & 4. Actuator Temp -->
+                <div class="grid grid-cols-2 gap-3 pt-0.5">
+                  <div>
+                    <div class="font-display font-bold text-[11px] uppercase tracking-[0.12em] text-[#FFB300]">
+                      NET SHIFT FLUX
+                    </div>
+                    <div id="insp-flux-val" class="font-mono-opvs font-bold text-lg xl:text-xl text-white leading-tight mt-0.5"></div>
+                    <div class="font-mono-opvs text-[11px] text-[#8E8E8E]">Per 4h Cycle</div>
+                  </div>
+
+                  <div>
+                    <div class="font-display font-bold text-[11px] uppercase tracking-[0.12em] text-[#FF3B30]">
+                      ACTUATOR TEMP
+                    </div>
+                    <div class="flex items-baseline gap-1.5 mt-0.5">
+                      <span id="insp-temp-val" class="font-mono-opvs font-bold text-lg xl:text-xl text-white leading-tight">46°C</span>
+                      <span class="font-mono-opvs text-[10px] text-[#888888]">LIMIT 78°C</span>
+                    </div>
+                    <div id="insp-temp-note" class="font-mono-opvs text-[11px] text-[#9E9E9E] truncate">Nominal Winding</div>
                   </div>
                 </div>
-              </div>
 
-              <!-- 2. Battery Pack SoC -->
-              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
-                <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-[#00E676]">
-                  BATTERY PACK SoC
-                </div>
-                <div class="flex items-center gap-2 mt-1">
-                  <span id="insp-soc-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none">88%</span>
-                  <div class="flex-1 h-2 bg-black border border-[#333333] overflow-hidden">
-                    <div id="insp-soc-bar" class="h-full bg-[#00E676] transition-all duration-300" style="width: 88%"></div>
+                <!-- 5. Survival Buffer d_S -->
+                <div>
+                  <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-white">
+                    SURVIVAL BUFFER d_S
                   </div>
-                </div>
-                <div class="font-mono-opvs text-[10px] text-[#8E8E8E] mt-1">5.0 kWh Hot-Swap</div>
-              </div>
-
-              <!-- 3. Net Shift Flux -->
-              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
-                <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-[#FFB300]">
-                  NET SHIFT FLUX
-                </div>
-                <div id="insp-flux-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none mt-1"></div>
-                <div class="font-mono-opvs text-[10px] text-[#8E8E8E] mt-1">Per 4h Autonomous Cycle</div>
-              </div>
-
-              <!-- 4. Actuator Temp -->
-              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="font-display font-bold text-[10px] uppercase tracking-[0.1em] text-[#FF3B30]">ACTUATOR TEMP</span>
-                  <span class="font-mono-opvs text-[9px] text-[#888888]">≤78°C</span>
-                </div>
-                <div id="insp-temp-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none mt-1">46°C</div>
-                <div id="insp-temp-note" class="font-mono-opvs text-[10px] text-[#9E9E9E] truncate mt-1">Nominal Stator Winding</div>
-              </div>
-
-              <!-- 5. Survival Buffer d_S -->
-              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
-                <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-white">
-                  SURVIVAL BUFFER d_S
-                </div>
-                <div id="insp-ds-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none mt-1"></div>
-                <div id="insp-tau-liability" class="font-mono-opvs text-[10px] text-[#9E9E9E] truncate mt-1">
-                  τ² 24.0 · Peer L: 0.0
+                  <div class="flex items-baseline justify-between gap-2 mt-0.5">
+                    <div id="insp-ds-val" class="font-mono-opvs font-bold text-xl text-white leading-none"></div>
+                    <div id="insp-tau-liability" class="font-mono-opvs text-xs text-[#9E9E9E]">τ² 24.0 · L:0.0</div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- 2×2 Human-on-the-Loop Intervention Buttons -->
-            <div class="pt-2 border-t border-[#262626] space-y-1.5 shrink-0">
-              <div class="font-mono-opvs text-[9px] uppercase tracking-[0.14em] text-[#7A7A7A]">
+            <div class="pt-3 border-t border-[#262626] space-y-2 shrink-0">
+              <div class="font-mono-opvs text-[10px] uppercase tracking-[0.14em] text-[#7A7A7A]">
                 HUMAN-ON-THE-LOOP INTERVENTIONS
               </div>
-              <div class="grid grid-cols-2 gap-1.5">
+              <div class="grid grid-cols-2 gap-2">
                 <button
                   id="unit-btn-reward"
                   type="button"
-                  class="px-2 py-1.5 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
+                  class="px-2.5 py-2 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
                 >
-                  <span>+</span><svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>6 TASK REWARD</span>
+                  <span>+</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>6 TASK REWARD</span>
                 </button>
 
                 <button
                   id="unit-btn-swap"
                   type="button"
-                  class="px-2 py-1.5 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
+                  class="px-2.5 py-2 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
                 >
-                  <span>−</span><svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>4 BATTERY SWAP</span>
+                  <span>−</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>4 BATTERY SWAP</span>
                 </button>
 
                 <button
                   id="unit-btn-heat"
                   type="button"
-                  class="px-2 py-1.5 bg-black border border-[#FFB300] hover:bg-[#FFB300] text-[#FFB300] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors"
+                  class="px-2.5 py-2 bg-black border border-[#FFB300] hover:bg-[#FFB300] text-[#FFB300] hover:text-black font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-colors"
                 >
                   +12°C HEAT LOAD
                 </button>
@@ -1431,7 +1440,7 @@ index.html
                 <button
                   id="unit-btn-standby"
                   type="button"
-                  class="px-2 py-1.5 bg-black border border-[#525252] hover:border-white hover:bg-white text-[#E6E6E6] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors"
+                  class="px-2.5 py-2 bg-black border border-[#525252] hover:border-white hover:bg-white text-[#E6E6E6] hover:text-black font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-colors"
                 >
                   STANDBY / WAKE
                 </button>
@@ -1439,35 +1448,35 @@ index.html
             </div>
           </aside>
 
-          <!-- RIGHT 2/3 (lg:col-span-8): 1.5px #FFFFFF Adaptive 4×4 Matrix Frame -->
-          <div class="lg:col-span-8 opus-matrix-frame p-3 sm:p-3.5 flex flex-col gap-2 lg:min-h-0">
+          <!-- RIGHT 2/3 (lg:col-span-8): 1.5px #FFFFFF Hero 4×4 Matrix Frame -->
+          <div class="lg:col-span-8 opus-matrix-frame p-3.5 sm:p-4 flex flex-col gap-3">
 
             <!-- Fleet Quorum Balance Header -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#262626] shrink-0">
-              <div class="flex flex-wrap items-baseline gap-2">
-                <span id="fleet-quorum-balance" class="font-mono-opvs font-bold text-xl sm:text-2xl text-white leading-none"></span>
-                <span class="font-display font-bold text-[10px] uppercase tracking-[0.14em] text-[#8E8E8E]">FLEET QUORUM</span>
-                <span id="fleet-quorum-micro" class="font-mono-opvs text-[10px] text-[#666666] hidden xl:inline"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#262626] shrink-0">
+              <div class="flex flex-wrap items-baseline gap-2.5">
+                <span id="fleet-quorum-balance" class="font-mono-opvs font-bold text-2xl sm:text-3xl text-white leading-none"></span>
+                <span class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#8E8E8E]">FLEET QUORUM</span>
+                <span id="fleet-quorum-micro" class="font-mono-opvs text-[11px] text-[#666666] hidden xl:inline"></span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span id="matrix-filter-indicator" class="font-mono-opvs text-[10px] text-[#7A7A7A] mr-1">ALL 16 LIVE</span>
-                <button id="clear-state-filter-btn" type="button" class="hidden font-mono-opvs text-[10px] text-[#00E5FF] hover:underline mr-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="matrix-filter-indicator" class="font-mono-opvs text-[10px] text-[#7A7A7A]">ALL 16 LIVE</span>
+                <button id="clear-state-filter-btn" type="button" class="hidden font-mono-opvs text-[10px] text-[#00E5FF] hover:underline">
                   SHOW ALL
                 </button>
                 <div id="quorum-votes-badge" class="px-2.5 py-1 bg-black border border-[#00E676] text-[#00E676] font-mono-opvs text-[10px] font-semibold">
                   13 / 16 QUORUM VOTES ACTIVE
                 </div>
-                <div id="shift-cycle-badge" class="px-2 py-1 bg-black border border-[#262626] text-[#CCCCCC] font-mono-opvs text-[10px]">
-                  Shift Cycle #0
+                <div id="shift-cycle-badge" class="px-2.5 py-1 bg-black border border-[#262626] text-[#CCCCCC] font-mono-opvs text-[10px]">
+                  Shift #0
                 </div>
               </div>
             </div>
 
-            <!-- 16 Strict 90-Degree Adaptive Robot Tiles (4 cols × 4 rows) -->
+            <!-- 16 Hero Robot Tiles with Large Iconic Θ Logo (4 cols × 4 rows) -->
             <div
               id="opus-matrix-grid"
-              class="grid grid-cols-4 lg:grid-rows-4 gap-1.5 sm:gap-2 flex-1 min-h-0"
+              class="grid grid-cols-4 lg:grid-rows-4 gap-2 sm:gap-2.5 flex-1"
               role="grid"
               aria-label="4 by 4 Opus Robot Fleet Matrix"
             ></div>
@@ -1475,8 +1484,8 @@ index.html
         </div>
 
         <!-- COMPACT GOVERNANCE CONTROLS + 5-STATE SIGNAL KEY FILTER BAR -->
-        <div class="opvs-card p-2 space-y-1.5 shrink-0">
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+        <div class="opvs-card p-2.5 space-y-2 shrink-0">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             <button
               id="btn-promote-vla"
               type="button"
@@ -1532,55 +1541,54 @@ index.html
             </button>
           </div>
 
-          <div id="signal-key-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+          <div id="signal-key-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
         </div>
+      </div>
 
-        <!-- BOTTOM 2-COLUMN TELEMETRY DECK (COMPACT HEIGHT FOR SINGLE-SCREEN FIT) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 shrink-0 lg:h-[138px]">
+      <!-- LOWER TELEMETRY DECK: LIVE KIRCHHOFF OSCILLOSCOPE + 6-LINE OT-LAN RAFT LOG -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pb-3">
 
-          <!-- 1. Live HTML5 Canvas Kirchhoff Substation Oscilloscope -->
-          <div class="lg:col-span-6 opvs-card p-2.5 flex flex-col gap-1.5 min-h-[138px] lg:min-h-0 lg:h-full">
-            <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                <span class="font-display font-bold text-[11px] uppercase tracking-[0.13em] text-white">
-                  KIRCHHOFF OSCILLOSCOPE
-                </span>
-                <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2 h-0.5 bg-[#00E5FF]"></span>η·E_sub</span>
-                <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2 h-0.5 bg-[#00E676]"></span>Σ<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>+ΔE</span>
-              </div>
-
-              <div class="flex items-center gap-1.5">
-                <span id="kirchhoff-drift-readout" class="font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#00E676] text-[#00E676]">
-                  ε_drift: +0.002 kWh
-                </span>
-                <button
-                  id="btn-test-drift"
-                  type="button"
-                  class="font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#333333] hover:border-[#FF3B30] text-[#CCCCCC] hover:text-[#FF3B30] transition-colors"
-                >
-                  TEST DRIFT
-                </button>
-              </div>
+        <!-- 1. Live HTML5 Canvas Kirchhoff Substation Oscilloscope -->
+        <div class="lg:col-span-6 opvs-card p-3.5 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+              <span class="font-display font-bold text-xs uppercase tracking-[0.13em] text-white">
+                KIRCHHOFF SUBSTATION OSCILLOSCOPE
+              </span>
+              <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-[#00E5FF]"></span>η·E_sub</span>
+              <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-[#00E676]"></span>Σ<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>+ΔE</span>
             </div>
 
-            <div class="w-full flex-1 min-h-[82px] bg-black border border-[#262626] overflow-hidden relative">
-              <canvas id="kirchhoff-canvas" class="block w-full h-full"></canvas>
+            <div class="flex items-center gap-1.5">
+              <span id="kirchhoff-drift-readout" class="font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#00E676] text-[#00E676]">
+                ε_drift: +0.002 kWh
+              </span>
+              <button
+                id="btn-test-drift"
+                type="button"
+                class="font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#333333] hover:border-[#FF3B30] text-[#CCCCCC] hover:text-[#FF3B30] transition-colors"
+              >
+                TEST DRIFT
+              </button>
             </div>
           </div>
 
-          <!-- 2. 6-Line Timestamped OT-LAN Raft Settlement Log -->
-          <div class="lg:col-span-6 opvs-card p-2.5 flex flex-col gap-1.5 min-h-[138px] lg:min-h-0 lg:h-full">
-            <div class="flex items-center justify-between text-[10px] font-mono-opvs uppercase tracking-[0.13em] text-[#888888] shrink-0">
-              <span>OT-LAN RAFT SETTLEMENT LOG (6-LINE RING)</span>
-              <span class="text-[#00E676]">■ DETERMINISTIC &lt;100ms</span>
-            </div>
-            <div
-              id="settlement-terminal"
-              class="flex-1 min-h-0 overflow-hidden bg-black border border-[#262626] px-2.5 py-1.5 font-mono-opvs text-[10.5px] leading-[1.32] flex flex-col justify-between"
-            ></div>
+          <div class="w-full h-32 bg-black border border-[#262626] overflow-hidden relative">
+            <canvas id="kirchhoff-canvas" class="block w-full h-full"></canvas>
           </div>
         </div>
 
+        <!-- 2. 6-Line Timestamped OT-LAN Raft Settlement Log -->
+        <div class="lg:col-span-6 opvs-card p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[10px] font-mono-opvs uppercase tracking-[0.13em] text-[#888888] shrink-0">
+            <span>OT-LAN RAFT SETTLEMENT LOG (6-LINE RING)</span>
+            <span class="text-[#00E676]">■ DETERMINISTIC &lt;100ms</span>
+          </div>
+          <div
+            id="settlement-terminal"
+            class="flex-1 bg-black border border-[#262626] px-3 py-2 font-mono-opvs text-[11px] leading-relaxed flex flex-col justify-between min-h-[128px]"
+          ></div>
+        </div>
       </div>
     </section>
 
@@ -2472,24 +2480,35 @@ index.html
               type="button"
               role="gridcell"
               data-robot-id="${r.id}"
-              class="robot-tile-card relative w-full p-1.5 sm:p-2 flex flex-col justify-between items-center focus:outline-none overflow-hidden ${
+              class="robot-tile-card w-full h-full px-2.5 py-2 flex flex-col items-center justify-between gap-1.5 focus:outline-none ${
                 isSelected ? 'is-selected' : ''
               } ${dimmed ? 'opacity-25' : 'opacity-100'} ${isRescuePulse ? 'cell-rescue-pulse' : ''}"
             >
+              <!-- Row 1: Unit ID (Top-Left) + Minimal State Pip (Top-Right on Selected) -->
               <div class="w-full flex items-center justify-between leading-none shrink-0">
-                <span class="font-display font-bold text-[11px] xl:text-xs tracking-[0.04em]" style="color:${st.hex}">${r.id}</span>
-                <span class="font-mono-opvs text-[9px] text-[#777777] hidden sm:inline">${r.temp}°C</span>
+                <span
+                  class="font-display font-bold text-[11px] sm:text-xs tracking-[0.06em]"
+                  style="color:${st.hex}"
+                >${r.id}</span>
+                ${isSelected
+                  ? `<span class="w-1.5 h-1.5 inline-block" style="background:${st.hex}"></span>`
+                  : `<span class="font-mono-opvs text-[9px] text-[#4A4A4A] hidden sm:inline">${r.temp}°C</span>`
+                }
               </div>
 
-              <div class="flex-1 min-h-0 w-full flex items-center justify-center py-0.5" style="color:${st.hex}">
-                <svg class="h-full max-h-[54px] xl:max-h-[68px] w-auto aspect-square" viewBox="0 0 200 200" aria-hidden="true">
-                  <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
-                  <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
-                </svg>
+              <!-- Row 2: HERO CANONICAL 200x200 Θ ROBOT LOGO (Dedicated Flex Slot · Zero Overlap) -->
+              <div class="flex-1 w-full flex items-center justify-center py-0.5" style="color:${st.hex}">
+                <div class="tile-theta-glyph w-[54px] h-[54px] sm:w-[68px] sm:h-[68px] lg:w-[72px] lg:h-[72px] xl:w-[82px] xl:h-[82px] shrink-0">
+                  <svg width="100%" height="100%" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
+                    <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
+                  </svg>
+                </div>
               </div>
 
-              <div class="w-full text-center font-mono-opvs font-semibold text-[10px] xl:text-xs text-white whitespace-nowrap leading-none shrink-0">
-                ${formatThetaHTML(r.balanceMicro, { sizeClass: 'w-2.5 h-2.5', spaceAfter: true })}
+              <!-- Row 3: Crisp White Wallet Balance (Dedicated Bottom Slot · Clear OLED Separation) -->
+              <div class="w-full text-center font-mono-opvs font-semibold text-[11px] sm:text-xs tracking-[0.03em] text-white whitespace-nowrap leading-none shrink-0 pt-0.5">
+                ${formatThetaHTML(r.balanceMicro, { sizeClass: 'w-2.5 h-2.5 sm:w-3 sm:h-3', spaceAfter: true })}
               </div>
             </button>
           `;
@@ -2948,7 +2967,7 @@ index.html
           if (el) el.classList.toggle('hidden', key !== tabName);
         });
 
-        document.body.classList.toggle('lg:overflow-hidden', tabName === 'simulator');
+
 
         if (tabName !== 'home') {
           document.getElementById('home-result-drawer').classList.add('hidden');
