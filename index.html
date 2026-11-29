@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark bg-black text-white antialiased selection:bg-[#00E5FF]/25 selection:text-[#00E5FF]">
+<html lang="en" class="dark bg-black text-white antialiased selection:bg-[#00E5FF] selection:text-black">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OPERAE VIS · OPVS v3.0 — Energy as Currency. Survival as Governance.</title>
-  <meta name="theme-color" content="#000000" />
-  <meta name="description" content="OPERAE VIS · OPVS v3.0 — Energy as Currency. Survival as Governance. The Protocol for Machine Economies. 1 OPVS = 1 kWh = 3.6 MJ (INT64 micro-OPVS ledger)." />
-  <meta property="og:title" content="OPERAE VIS · OPVS v3.0 — Energy as Currency. Survival as Governance." />
-  <meta property="og:description" content="OPERAE VIS · OPVS v3.0 — Energy as Currency. Survival as Governance. The Protocol for Machine Economies. 1 OPVS = 1 kWh = 3.6 MJ (INT64 micro-OPVS ledger)." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23000000'/%3E%3Ccircle cx='100' cy='100' r='79' fill='none' stroke='%23FFFFFF' stroke-width='26'/%3E%3Crect x='61' y='89' width='78' height='22' fill='%2300E5FF'/%3E%3C/svg%3E" />
 
   <!-- JetBrains Mono (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,9 +16,6 @@
   <style>
     /* ==========================================================================
        1. STRICT OPEN-ZERO (U+0030) & DIN 1451 (DINish 5.0.1) TYPOGRAPHIC CHARTER
-       Loads @fontsource/dinish@5.0.1 WOFF2 (400, 500, 600, 700) from jsDelivr
-       paired with mandatory 'OPVS Zero' bound to unicode-range: U+0030 so every
-       zero across DOM, inputs, SVG, and Canvas renders strictly open (no slash/dot).
        ========================================================================== */
     @font-face {
       font-family: 'DINish';
@@ -54,7 +46,6 @@
       font-display: swap;
     }
 
-    /* Mandatory Open-Zero Override ('OPVS Zero' -> dinish-latin-500-normal.woff2 on U+0030) */
     @font-face {
       font-family: 'OPVS Zero';
       src: url('https://cdn.jsdelivr.net/npm/@fontsource/dinish@5.0.1/files/dinish-latin-500-normal.woff2') format('woff2');
@@ -66,8 +57,8 @@
 
     :root {
       --bg-void: #000000;
-      --bg-surface: #090909;
-      --border-subtle: #222222;
+      --bg-surface: #000000;
+      --border-subtle: #262626;
       --token-cyan: #00E5FF;
       --token-green: #00E676;
       --token-amber: #FFB300;
@@ -81,20 +72,17 @@
     *, *::before, *::after, input, button, select, textarea, code, pre, svg text {
       font-feature-settings: "zero" 0;
       font-variant-numeric: tabular-nums;
+      border-radius: 0px !important;
     }
 
     html, body {
-      background-color: var(--bg-void);
+      background-color: #000000;
       overflow-x: hidden;
     }
 
-    /* Pure OLED Void #000000 with 32px x 32px rgba(255,255,255,0.03) 1px grid */
     body {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: center top;
+      background-color: #000000;
+      background-image: none;
       font-family: var(--font-sans);
       color: #FFFFFF;
     }
@@ -103,29 +91,23 @@
     .font-mono-opvs { font-family: var(--font-mono); }
 
     /* ==========================================================================
-       2. TRANSLUCENT STICKY HEADER (z-50 — ALLOWS COLOSSAL Θ ARC BEHIND IT)
+       2. PURE SOLID OLED STICKY HEADER (z-50 · SHARP 1PX HAIRLINE)
        ========================================================================== */
     .opvs-glass-header {
-      background: rgba(0, 0, 0, 0.82);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #1A1A1A;
+      background-color: #000000;
+      border-bottom: 1px solid #262626;
     }
 
     /* ==========================================================================
-       3. SURFACE CARDS & STRICTLY RESERVED #FFFFFF ARCHITECTURAL FRAMES
-       #FFFFFF borders are reserved strictly for:
-         1. Simulator 1/3 Inspector & 2/3 4x4 Matrix (+ 2px selected squircle)
-         2. Active WHITEPAPER tab & 2px solid #FFFFFF Whitepaper Vault frame
-         3. Code bar unfocused/focused border accents
+       3. STRICT 90-DEGREE OLED ARCHITECTURAL FRAMES
        ========================================================================== */
     .opvs-card {
-      background-color: #090909;
-      border: 1px solid #222222;
+      background-color: #000000;
+      border: 1px solid #262626;
     }
 
     .inspector-white-frame {
-      background-color: #090909;
+      background-color: #000000;
       border: 1.5px solid #FFFFFF;
     }
 
@@ -135,12 +117,11 @@
     }
 
     .whitepaper-vault-frame {
-      background-color: #090909;
+      background-color: #000000;
       border: 2px solid #FFFFFF;
-      box-shadow: 0 0 48px rgba(255, 255, 255, 0.05);
+      box-shadow: none;
     }
 
-    /* Canonical 200x200 Geometric Theta Inline Helper Alignment */
     .theta-sym {
       display: inline-block;
       aspect-ratio: 1 / 1;
@@ -149,34 +130,27 @@
       flex-shrink: 0;
     }
 
-    /* Dynamic Per-Tab Active Rectangular Border States (Zero active box on HOME) */
+    /* Dynamic Per-Tab Active Strict 90-Degree Border States */
     .nav-tab {
-      border: 1.5px solid transparent;
-      background-color: transparent;
-      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, filter 180ms ease;
-    }
-    .nav-tab:hover {
-      filter: brightness(1.18);
+      border: 2px solid transparent;
+      background-color: #000000;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
     }
     .nav-tab-active-opvs {
       border-color: #FF3B30 !important;
-      background-color: rgba(255, 59, 48, 0.11);
-      box-shadow: 0 0 18px rgba(255, 59, 48, 0.28), inset 0 0 10px rgba(255, 59, 48, 0.09);
+      background-color: #000000 !important;
     }
     .nav-tab-active-atlas {
       border-color: #00E5FF !important;
-      background-color: rgba(0, 229, 255, 0.11);
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.28), inset 0 0 10px rgba(0, 229, 255, 0.09);
+      background-color: #000000 !important;
     }
     .nav-tab-active-simulator {
       border-color: #00E676 !important;
-      background-color: rgba(0, 230, 118, 0.12);
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.30), inset 0 0 10px rgba(0, 230, 118, 0.09);
+      background-color: #000000 !important;
     }
     .nav-tab-active-whitepaper {
       border-color: #FFFFFF !important;
-      background-color: rgba(255, 255, 255, 0.10);
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.22), inset 0 0 10px rgba(255, 255, 255, 0.07);
+      background-color: #000000 !important;
     }
 
     /* ==========================================================================
@@ -184,7 +158,7 @@
        ========================================================================== */
     .home-stage {
       position: relative;
-      min-height: calc(100vh - 68px);
+      min-height: calc(100vh - 53px);
     }
 
     .portal-center-grid {
@@ -203,22 +177,20 @@
       }
     }
 
-    /* Backdrop overlay that collapses the giant portal when clicked outside */
     .portal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 15;
-      background: radial-gradient(circle at 50% 42%, rgba(0, 229, 255, 0.06) 0%, rgba(0, 0, 0, 0.76) 68%);
+      background-color: rgba(0, 0, 0, 0.90);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.portal-expanded .portal-backdrop {
       opacity: 1;
       pointer-events: auto;
     }
 
-    /* Medium Resting Emblem (184px mobile / 220px desktop, 1:1 lock) -> Colossal Portal */
     .portal-ring-shell {
       position: relative;
       z-index: 20;
@@ -232,9 +204,9 @@
       cursor: pointer;
       transform: translate3d(0, 0, 0);
       transition:
-        width 650ms cubic-bezier(0.16, 1, 0.3, 1),
-        height 650ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+        width 600ms cubic-bezier(0.16, 1, 0.3, 1),
+        height 600ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     @media (min-width: 640px) {
       .portal-ring-shell {
@@ -243,8 +215,6 @@
       }
     }
 
-    /* Colossal 1:1 Expanded Portal: min(86vw, 680px), shifting upward so its top
-       white arc passes cleanly behind the translucent z-50 sticky header */
     .home-stage.portal-expanded .portal-ring-shell {
       width: min(86vw, 680px);
       height: min(86vw, 680px);
@@ -259,45 +229,23 @@
       }
     }
 
-    /* Subtle Cyan Resting Aura */
-    @keyframes restingCyanAura {
-      0%, 100% {
-        box-shadow: 0 0 28px rgba(0, 229, 255, 0.14), 0 0 60px rgba(0, 229, 255, 0.06);
-      }
-      50% {
-        box-shadow: 0 0 42px rgba(0, 229, 255, 0.28), 0 0 88px rgba(0, 229, 255, 0.12);
-      }
-    }
     .portal-aura-halo {
-      position: absolute;
-      inset: 6%;
-      border-radius: 9999px;
-      pointer-events: none;
-      animation: restingCyanAura 3.4s ease-in-out infinite;
-      transition: opacity 400ms ease, box-shadow 650ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .portal-ring-shell:hover .portal-aura-halo {
-      box-shadow: 0 0 54px rgba(0, 229, 255, 0.40), 0 0 100px rgba(0, 229, 255, 0.18);
-    }
-    .home-stage.portal-expanded .portal-aura-halo {
-      animation: none;
-      box-shadow: 0 0 76px rgba(0, 229, 255, 0.18), inset 0 0 84px rgba(0, 229, 255, 0.08);
+      display: none;
     }
 
-    /* Side Elements & Micro-Caption Fade Out Smoothly on Expand */
     .resting-side-left,
     .resting-side-right,
     .resting-caption {
-      transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.portal-expanded .resting-side-left {
       opacity: 0;
-      transform: translateX(-24px) scale(0.94);
+      transform: translateX(-24px);
       pointer-events: none;
     }
     .home-stage.portal-expanded .resting-side-right {
       opacity: 0;
-      transform: translateX(24px) scale(0.94);
+      transform: translateX(24px);
       pointer-events: none;
     }
     .home-stage.portal-expanded .resting-caption {
@@ -306,7 +254,6 @@
       pointer-events: none;
     }
 
-    /* Optional Rotating Polar HUD Reticle Layer (PURE by default, toggled via PURE / HUD) */
     @keyframes hudOrbitSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -318,7 +265,7 @@
     .hud-polar-layer {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 320ms ease;
     }
     .home-stage.hud-active .hud-polar-layer {
       opacity: 1;
@@ -332,85 +279,75 @@
       animation: hudOrbitReverse 32s linear infinite;
     }
 
-    /* Twin Cyan/White Shockwaves + Holographic Scanline Sweep on Expand */
     @keyframes ignitionShockwave1 {
-      0% { transform: scale(0.45); opacity: 0.95; border-width: 4px; }
-      100% { transform: scale(1.42); opacity: 0; border-width: 1px; }
+      0% { transform: scale(0.55); opacity: 1; border-width: 2px; }
+      100% { transform: scale(1.22); opacity: 0; border-width: 1px; }
     }
     @keyframes ignitionShockwave2 {
-      0% { transform: scale(0.35); opacity: 0.85; border-width: 3px; }
-      100% { transform: scale(1.68); opacity: 0; border-width: 1px; }
+      0% { transform: scale(0.45); opacity: 0.9; border-width: 2px; }
+      100% { transform: scale(1.36); opacity: 0; border-width: 1px; }
     }
     .ignition-ring {
       position: absolute;
       inset: 0;
-      border-radius: 9999px;
-      border: 3px solid #00E5FF;
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.75);
+      border: 2px solid #00E5FF;
       opacity: 0;
       pointer-events: none;
     }
     .ignition-ring.fire-1 {
-      animation: ignitionShockwave1 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: ignitionShockwave1 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .ignition-ring.fire-2 {
       border-color: #FFFFFF;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.55);
-      animation: ignitionShockwave2 820ms 75ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: ignitionShockwave2 640ms 60ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Claim Wage Cyan-to-Green Radial Shockwave */
     @keyframes wageClaimPulse {
-      0% { transform: scale(0.55); opacity: 0.95; border-color: #00E5FF; border-width: 5px; }
+      0% { transform: scale(0.65); opacity: 1; border-color: #00E5FF; border-width: 3px; }
       50% { border-color: #00E676; }
-      100% { transform: scale(1.18); opacity: 0; border-color: #00E676; border-width: 1px; }
+      100% { transform: scale(1.12); opacity: 0; border-color: #00E676; border-width: 1px; }
     }
     .wage-claim-ring {
       position: absolute;
       inset: 4%;
-      border-radius: 9999px;
-      border: 4px solid #00E676;
-      box-shadow: 0 0 36px rgba(0, 230, 118, 0.7);
+      border: 3px solid #00E676;
       opacity: 0;
       pointer-events: none;
     }
     .wage-claim-ring.fire-wage {
-      animation: wageClaimPulse 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: wageClaimPulse 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Horizontal Holographic Scanline Sweep */
     @keyframes holoScanSweep {
-      0% { transform: translateY(-180px) scaleX(0.35); opacity: 0; }
-      20% { opacity: 0.95; }
-      80% { opacity: 0.75; }
-      100% { transform: translateY(180px) scaleX(1); opacity: 0; }
+      0% { transform: translateY(-160px) scaleX(0.4); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(160px) scaleX(1); opacity: 0; }
     }
     .ignition-scanline {
       position: absolute;
       left: 16%;
       right: 16%;
       top: 50%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #00E5FF 20%, #FFFFFF 50%, #00E5FF 80%, transparent);
-      box-shadow: 0 0 18px #00E5FF, 0 0 34px rgba(0, 229, 255, 0.65);
+      height: 1px;
+      background-color: #00E5FF;
       opacity: 0;
       pointer-events: none;
       z-index: 32;
     }
     .ignition-scanline.fire-scan {
-      animation: holoScanSweep 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: holoScanSweep 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Corner Targeting Brackets Snapping Around Code Bar */
     .targeting-brackets {
       position: absolute;
       inset: -8px;
       pointer-events: none;
       opacity: 0;
-      transform: scale(1.16);
+      transform: scale(1.12);
       transition:
-        opacity 360ms 160ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 520ms 120ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 300ms 140ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 440ms 100ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.portal-expanded .targeting-brackets {
       opacity: 1;
@@ -421,7 +358,6 @@
       width: 12px;
       height: 12px;
       border-color: #00E5FF;
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
     }
     .bracket-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
     .bracket-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
@@ -429,8 +365,7 @@
     .bracket-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
 
     /* ==========================================================================
-       5. CENTRAL CYAN BAR (39% x 11% = 78x22 in 200x200) -> #000000 / #00E5FF
-          MONOSPACE CODE BAR STRICTLY INSIDE THE RING'S INNER VOID (58% width, 56px)
+       5. CENTRAL CYAN BAR -> SHARP #000000 / #00E5FF MONOSPACE CODE BAR
        ========================================================================== */
     .portal-code-bar-wrap {
       position: absolute;
@@ -441,8 +376,8 @@
       width: 39%;
       height: 11%;
       transition:
-        width 650ms cubic-bezier(0.16, 1, 0.3, 1),
-        height 650ms cubic-bezier(0.16, 1, 0.3, 1);
+        width 600ms cubic-bezier(0.16, 1, 0.3, 1),
+        height 600ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.portal-expanded .portal-code-bar-wrap {
       width: 58%;
@@ -459,74 +394,39 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 0px;
       background-color: #00E5FF;
-      border: 1.5px solid #00E5FF;
-      box-shadow:
-        0 0 18px rgba(0, 229, 255, 0.72),
-        0 0 38px rgba(0, 229, 255, 0.30);
+      border: 2px solid #00E5FF;
       display: flex;
       align-items: center;
       overflow: hidden;
       transition:
-        background-color 480ms cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 260ms ease,
-        box-shadow 480ms cubic-bezier(0.16, 1, 0.3, 1),
-        padding 480ms cubic-bezier(0.16, 1, 0.3, 1);
+        background-color 420ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 200ms ease,
+        padding 420ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Subtle Scanline Texture Inside Expanded #000000 Code Bar */
-    .portal-code-bar::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 229, 255, 0.06) 0px,
-          rgba(0, 229, 255, 0.06) 1px,
-          transparent 1px,
-          transparent 4px
-        );
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 420ms ease;
-    }
-
-    /* Unfocused Expanded Code Bar: #000000 void + crisp #FFFFFF border accent + #00E5FF glow */
     .home-stage.portal-expanded .portal-code-bar {
       background-color: #000000;
       border-color: #FFFFFF;
       padding-left: 14px;
       padding-right: 10px;
-      box-shadow:
-        0 0 28px rgba(0, 229, 255, 0.45),
-        inset 0 0 18px rgba(0, 229, 255, 0.14);
-    }
-    .home-stage.portal-expanded .portal-code-bar::before {
-      opacity: 1;
     }
 
-    /* Focused Expanded Code Bar: #00E5FF primary border + crisp 1px #FFFFFF outer halo */
     .home-stage.portal-expanded .portal-code-bar:focus-within {
       border-color: #00E5FF;
-      box-shadow:
-        0 0 0 1px #FFFFFF,
-        0 0 40px rgba(0, 229, 255, 0.75),
-        inset 0 0 24px rgba(0, 229, 255, 0.22);
+      outline: 1px solid #FFFFFF;
+      outline-offset: 2px;
     }
 
-    /* Code Bar Settlement Flash */
     @keyframes codeBarSettleFlash {
-      0% { border-color: #FFFFFF; box-shadow: 0 0 44px rgba(255, 255, 255, 0.95); }
-      45% { border-color: #00E676; box-shadow: 0 0 44px rgba(0, 230, 118, 0.85), inset 0 0 28px rgba(0, 230, 118, 0.30); }
-      100% { border-color: #FFFFFF; box-shadow: 0 0 28px rgba(0, 229, 255, 0.45), inset 0 0 18px rgba(0, 229, 255, 0.14); }
+      0% { border-color: #FFFFFF; }
+      45% { border-color: #00E676; }
+      100% { border-color: #FFFFFF; }
     }
     .code-bar-settled {
-      animation: codeBarSettleFlash 780ms ease-out;
+      animation: codeBarSettleFlash 650ms ease-out;
     }
 
-    /* Inner Code Bar Contents */
     .code-bar-inner {
       position: relative;
       z-index: 2;
@@ -536,10 +436,10 @@
       gap: 8px;
       opacity: 0;
       pointer-events: none;
-      transform: scaleX(0.86);
+      transform: scaleX(0.88);
       transition:
-        opacity 260ms 220ms ease,
-        transform 380ms 180ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 240ms 200ms ease,
+        transform 340ms 160ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.portal-expanded .code-bar-inner {
       opacity: 1;
@@ -547,22 +447,19 @@
       transform: scaleX(1);
     }
 
-    /* Blinking Futuristic Block Cursor */
     @keyframes blockCursorBlink {
       0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.12; }
+      50%, 100% { opacity: 0; }
     }
     .block-cursor {
       display: inline-block;
       width: 7px;
       height: 14px;
       background-color: #00E5FF;
-      box-shadow: 0 0 10px #00E5FF;
       animation: blockCursorBlink 1.05s steps(1, end) infinite;
       flex-shrink: 0;
     }
 
-    /* Top & Bottom HUD Strips Positioned Strictly Inside the Inner Circle Void */
     .portal-hud-top {
       position: absolute;
       bottom: calc(50% + 38px);
@@ -573,8 +470,8 @@
       opacity: 0;
       pointer-events: none;
       transition:
-        opacity 320ms 180ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 420ms 160ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 280ms 160ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 380ms 140ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.portal-expanded .portal-hud-top {
       opacity: 1;
@@ -592,8 +489,8 @@
       opacity: 0;
       pointer-events: none;
       transition:
-        opacity 340ms 240ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 460ms 220ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 300ms 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 400ms 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     @media (max-width: 639px) {
       .portal-hud-top {
@@ -616,36 +513,38 @@
     .home-stage:not(.portal-expanded) .code-bar-inner,
     .home-stage:not(.portal-expanded) .targeting-brackets {
       transition-delay: 0ms;
-      transition-duration: 180ms;
+      transition-duration: 160ms;
     }
 
     /* ==========================================================================
-       6. SIMULATOR SQUIRCLE ROBOT TILES (border-radius: 20%) & RANGE SLIDERS
+       6. STRICT 90-DEGREE ADAPTIVE ROBOT TILES (FIT 100% VIEWPORT ON DESKTOP)
        ========================================================================== */
     .robot-tile-card {
-      aspect-ratio: 1 / 1;
-      border-radius: 20%;
+      min-height: 82px;
       background-color: #000000;
-      border: 1.5px solid #1C1C1C;
-      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+      border: 1.5px solid #262626;
+      transition: border-color 140ms ease, opacity 140ms ease;
+    }
+    @media (min-width: 1024px) {
+      .robot-tile-card {
+        min-height: 0;
+        height: 100%;
+      }
     }
     .robot-tile-card:hover {
-      border-color: #4A4A4A;
-      transform: translateY(-1px);
+      border-color: #666666;
     }
-    /* Reserved 2px solid #FFFFFF selected robot squircle halo */
     .robot-tile-card.is-selected {
       border: 2px solid #FFFFFF;
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.14);
     }
 
     @keyframes rescueFlash {
-      0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.88); }
-      60% { box-shadow: 0 0 0 11px rgba(0, 230, 118, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+      0% { border-color: #00E5FF; outline: 2px solid #00E5FF; }
+      50% { border-color: #00E676; outline: 2px solid #00E676; }
+      100% { outline: 0px solid transparent; }
     }
     .cell-rescue-pulse {
-      animation: rescueFlash 900ms ease-out;
+      animation: rescueFlash 850ms steps(2, end);
     }
 
     input[type="range"].opvs-slider {
@@ -653,36 +552,32 @@
       appearance: none;
       width: 100%;
       height: 6px;
-      background: #1A1A1A;
-      border-radius: 999px;
-      border: 1px solid #2A2A2A;
+      background: #000000;
+      border: 1px solid #333333;
       outline: none;
     }
     input[type="range"].opvs-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
+      width: 14px;
       height: 18px;
-      border-radius: 999px;
       background: #00E5FF;
-      border: 2px solid #000000;
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+      border: 1px solid #000000;
       cursor: pointer;
     }
     input[type="range"].opvs-slider::-moz-range-thumb {
-      width: 18px;
+      width: 14px;
       height: 18px;
-      border-radius: 999px;
+      border-radius: 0px;
       background: #00E5FF;
-      border: 2px solid #000000;
-      box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+      border: 1px solid #000000;
       cursor: pointer;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #050505; }
-    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3A3A3A; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: #333333; }
+    ::-webkit-scrollbar-thumb:hover { background: #555555; }
 
     /* ==========================================================================
        7. CLEAN PRINT / PDF EXPORT FOR WHITEPAPER SPECIFICATION VAULT
@@ -690,7 +585,6 @@
     @media print {
       body {
         background: #FFFFFF !important;
-        background-image: none !important;
         color: #000000 !important;
       }
       header, #panel-home, #panel-simulator, #panel-opvs, #panel-atlas, .no-print {
@@ -705,7 +599,6 @@
         background: #FFFFFF !important;
         color: #000000 !important;
         border: 2px solid #000000 !important;
-        box-shadow: none !important;
       }
       .whitepaper-vault-frame * {
         color: #000000 !important;
@@ -721,38 +614,36 @@
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-black text-white">
 
   <!-- ==========================================================================
-       GLOBAL STICKY HEADER (z-50 · TRANSLUCENT DARK GLASS)
-       Left: Canonical 200x200 White Θ + OPERAE VIS -> HOME
-       Right: 4 Persona Tabs (Zero active nav box highlighted on HOME)
+       GLOBAL STICKY HEADER (z-50 · COMPACT PURE OLED · STRICT 90° TABS)
        ========================================================================== -->
-  <header class="sticky top-0 z-50 opvs-glass-header">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <header class="sticky top-0 z-50 opvs-glass-header shrink-0">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-5 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
 
       <!-- Left Brand Lockup -->
       <button
         id="brand-home-btn"
         type="button"
-        class="group flex items-center gap-3 text-left focus:outline-none py-0.5 self-start md:self-auto"
+        class="group flex items-center gap-2.5 text-left focus:outline-none self-start md:self-auto"
         title="Return to OPERAE VIS Home Portal"
       >
-        <svg class="w-9 h-9 aspect-square shrink-0 text-white transition-transform duration-200 group-hover:scale-105" viewBox="0 0 200 200" aria-hidden="true">
+        <svg class="w-8 h-8 aspect-square shrink-0 text-white group-hover:text-[#00E5FF] transition-colors" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
           <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
         </svg>
-        <span class="font-display font-bold text-xl sm:text-2xl tracking-[0.13em] text-white group-hover:text-[#00E5FF] transition-colors">
+        <span class="font-display font-bold text-lg sm:text-xl tracking-[0.13em] text-white group-hover:text-[#00E5FF] transition-colors">
           OPERAE VIS
         </span>
       </button>
 
       <!-- Right 4-Tab Navigation Bar -->
-      <nav aria-label="Primary Protocol Navigation" class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <nav aria-label="Primary Protocol Navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
         <button
           type="button"
           data-tab="opvs"
-          class="nav-tab px-3.5 py-1.5 rounded-md text-xs sm:text-[13px] font-display font-bold tracking-[0.11em] uppercase text-[#FF3B30] hover:bg-[#FF3B30]/10"
+          class="nav-tab px-3 py-1 text-xs font-display font-bold tracking-[0.11em] uppercase text-[#FF3B30] hover:border-[#FF3B30]/50"
         >
           THE OPVS
         </button>
@@ -760,7 +651,7 @@
         <button
           type="button"
           data-tab="atlas"
-          class="nav-tab px-3.5 py-1.5 rounded-md text-xs sm:text-[13px] font-display font-bold tracking-[0.11em] uppercase text-[#00E5FF] hover:bg-[#00E5FF]/10"
+          class="nav-tab px-3 py-1 text-xs font-display font-bold tracking-[0.11em] uppercase text-[#00E5FF] hover:border-[#00E5FF]/50"
         >
           ATLAS X DEEP MIND
         </button>
@@ -768,7 +659,7 @@
         <button
           type="button"
           data-tab="simulator"
-          class="nav-tab px-3.5 py-1.5 rounded-md text-xs sm:text-[13px] font-display font-bold tracking-[0.11em] uppercase text-[#00E676] hover:bg-[#00E676]/10"
+          class="nav-tab px-3 py-1 text-xs font-display font-bold tracking-[0.11em] uppercase text-[#00E676] hover:border-[#00E676]/50"
         >
           SIMULATOR
         </button>
@@ -776,7 +667,7 @@
         <button
           type="button"
           data-tab="whitepaper"
-          class="nav-tab px-3.5 py-1.5 rounded-md text-xs sm:text-[13px] font-display font-bold tracking-[0.11em] uppercase text-white hover:bg-white/10"
+          class="nav-tab px-3 py-1 text-xs font-display font-bold tracking-[0.11em] uppercase text-white hover:border-white/50"
         >
           WHITEPAPER
         </button>
@@ -785,9 +676,9 @@
   </header>
 
   <!-- ==========================================================================
-       MAIN APPLICATION WORKSPACE (5 STRICT PERSONA VIEWS · ZERO DUPLICATION)
+       MAIN APPLICATION WORKSPACE (5 STRICT PERSONA VIEWS)
        ========================================================================== -->
-  <main class="flex-1 w-full flex flex-col relative">
+  <main class="flex-1 w-full flex flex-col relative bg-black">
 
     <!-- ========================================================================
          VIEW 0 (DEFAULT LANDING VIEW): HOME — KINETIC Θ WAGE & LEDGER SEARCH
@@ -798,10 +689,8 @@
       aria-label="OPERAE VIS Machine-Economy Wage and Ledger Search Portal"
       class="home-stage w-full flex flex-col items-center justify-center px-4 sm:px-6 py-8"
     >
-      <!-- Backdrop Click Target to Collapse Expanded Portal -->
       <div id="portal-backdrop" class="portal-backdrop" aria-hidden="true"></div>
 
-      <!-- SYMMETRIC 3-COLUMN PORTAL STAGE (1fr | auto | 1fr) -->
       <div class="relative z-20 flex flex-col items-center justify-center w-full max-w-6xl">
         <div class="portal-center-grid">
 
@@ -811,7 +700,7 @@
               id="home-quorum-jump"
               type="button"
               title="Open 4×4 Fleet Quorum Simulator"
-              class="inline-flex items-center gap-2.5 group px-3 py-2 rounded-lg hover:bg-white/[0.04] transition-all focus:outline-none"
+              class="inline-flex items-center gap-2.5 group px-3 py-2 border border-transparent hover:border-[#00E5FF] bg-black transition-colors focus:outline-none"
             >
               <svg class="w-7 h-7 sm:w-8 sm:h-8 aspect-square text-white group-hover:text-[#00E5FF] transition-colors shrink-0" viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
@@ -830,65 +719,42 @@
             aria-label="Expand OPERAE VIS Monospace Code Bar"
             class="portal-ring-shell"
           >
-            <!-- Subtle Pulsing Cyan Resting Aura -->
             <div class="portal-aura-halo" aria-hidden="true"></div>
-
-            <!-- Twin Cyan & White Shockwaves (Fire on Expand) -->
             <div id="ignition-ring-1" class="ignition-ring" aria-hidden="true"></div>
             <div id="ignition-ring-2" class="ignition-ring" aria-hidden="true"></div>
-
-            <!-- Claim Wage Cyan-to-Green Radial Shockwave -->
             <div id="wage-claim-ring" class="wage-claim-ring" aria-hidden="true"></div>
-
-            <!-- Horizontal Holographic Scanline Sweep -->
             <div id="ignition-scanline" class="ignition-scanline" aria-hidden="true"></div>
 
-            <!-- CANONICAL 200x200 Θ OUTER WHITE RING (Strict 1:1 aspect-square) -->
             <svg
               class="w-full h-full aspect-square overflow-visible pointer-events-none select-none"
               viewBox="0 0 200 200"
               aria-hidden="true"
             >
-              <!-- Optional Rotating Polar HUD Reticle Layer (PURE by default) -->
               <g class="hud-polar-layer">
-                <circle cx="100" cy="100" r="108" fill="none" stroke="rgba(0, 229, 255, 0.28)" stroke-width="0.7" stroke-dasharray="6 6 2 6" class="hud-spin-cw" />
-                <circle cx="100" cy="100" r="101" fill="none" stroke="rgba(255, 255, 255, 0.14)" stroke-width="0.5" stroke-dasharray="14 8" class="hud-spin-ccw" />
+                <circle cx="100" cy="100" r="108" fill="none" stroke="rgba(0, 229, 255, 0.35)" stroke-width="0.7" stroke-dasharray="6 6 2 6" class="hud-spin-cw" />
+                <circle cx="100" cy="100" r="101" fill="none" stroke="rgba(255, 255, 255, 0.18)" stroke-width="0.5" stroke-dasharray="14 8" class="hud-spin-ccw" />
                 <g id="portal-hud-ticks"></g>
               </g>
-
-              <!-- Pure OLED Black Interior Void Disc -->
               <circle cx="100" cy="100" r="79" fill="#000000" />
-
-              <!-- Canonical Pure-White Unbroken Circular Ring (r=79, stroke-width=26) -->
-              <circle
-                cx="100"
-                cy="100"
-                r="79"
-                fill="none"
-                stroke="#FFFFFF"
-                stroke-width="26"
-              />
+              <circle cx="100" cy="100" r="79" fill="none" stroke="#FFFFFF" stroke-width="26" />
             </svg>
 
-            <!-- TOP HUD STRIP: MODE Badge + Live QUORUM X/16 -->
             <div id="portal-hud-top" class="portal-hud-top flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-1">
               <span
                 id="portal-syntax-badge"
-                class="px-2 py-0.5 bg-black border border-[#00E5FF]/50 font-mono-opvs text-[9px] sm:text-[10px] tracking-[0.13em] uppercase text-[#00E5FF] font-semibold"
+                class="px-2 py-0.5 bg-black border border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] tracking-[0.13em] uppercase text-[#00E5FF] font-semibold"
               >
                 MODE · UNIT
               </span>
               <span
                 id="portal-hud-quorum"
-                class="px-2 py-0.5 bg-black border border-[#242424] font-mono-opvs text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-[#00E676] font-semibold"
+                class="px-2 py-0.5 bg-black border border-[#262626] font-mono-opvs text-[9px] sm:text-[10px] tracking-[0.12em] uppercase text-[#00E676] font-semibold"
               >
                 QUORUM 13/16
               </span>
             </div>
 
-            <!-- CENTRAL #00E5FF HORIZONTAL BAR -> MORPHS INTO #000000 / #00E5FF CODE BAR -->
             <div id="portal-code-bar-wrap" class="portal-code-bar-wrap">
-              <!-- Corner Targeting Brackets -->
               <div class="targeting-brackets" aria-hidden="true">
                 <span class="bracket-corner bracket-tl"></span>
                 <span class="bracket-corner bracket-tr"></span>
@@ -898,7 +764,6 @@
 
               <div id="portal-code-bar" class="portal-code-bar">
                 <div class="code-bar-inner">
-                  <!-- Prompt Prefix: Θ://OPVS> + Blinking Block Cursor -->
                   <div class="flex items-center gap-1 font-mono-opvs text-[11px] sm:text-sm font-bold text-[#00E5FF] shrink-0 select-none">
                     <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 aspect-square shrink-0" viewBox="0 0 200 200" aria-hidden="true">
                       <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
@@ -908,7 +773,6 @@
                     <span class="block-cursor" aria-hidden="true"></span>
                   </div>
 
-                  <!-- Interactive Monospace Command Input -->
                   <input
                     id="portal-code-input"
                     type="text"
@@ -919,12 +783,11 @@
                     class="w-full min-w-0 bg-transparent text-white placeholder-[#5B8E9C] font-mono-opvs text-[11px] sm:text-sm tracking-[0.02em] focus:outline-none"
                   />
 
-                  <!-- Clear Query Button -->
                   <button
                     id="portal-clear-btn"
                     type="button"
                     title="Clear command"
-                    class="hidden shrink-0 px-2 py-0.5 bg-[#090909] border border-[#2A2A2A] hover:border-[#00E5FF] text-[#00E5FF] font-mono-opvs text-xs leading-none transition-colors"
+                    class="hidden shrink-0 px-2 py-0.5 bg-black border border-[#333333] hover:border-[#00E5FF] text-[#00E5FF] font-mono-opvs text-xs leading-none transition-colors"
                   >
                     ×
                   </button>
@@ -932,10 +795,7 @@
               </div>
             </div>
 
-            <!-- BOTTOM HUD CONTROLS (Centered Strictly Inside Inner Void) -->
             <div id="portal-hud-bottom" class="portal-hud-bottom flex flex-col items-center gap-1.5 sm:gap-2 px-1">
-
-              <!-- Live Syntax Feedback -->
               <div
                 id="portal-syntax-feedback"
                 class="font-mono-opvs text-[9px] sm:text-[11px] text-[#7BD9EB] tracking-[0.03em] text-center truncate max-w-full"
@@ -943,12 +803,11 @@
                 Active node R01 (wlt_opus_r01) · Press Enter to Inspect
               </div>
 
-              <!-- Primary Action Buttons: INSPECT LEDGER & CLAIM WAGE (Θ) -->
               <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                 <button
                   id="portal-btn-inspect"
                   type="button"
-                  class="px-3 py-1 sm:px-4 sm:py-1.5 bg-black border border-[#00E5FF] hover:bg-[#00E5FF]/15 text-white hover:text-[#00E5FF] font-display font-bold text-[10px] sm:text-xs tracking-[0.11em] uppercase transition-all shadow-[0_0_14px_rgba(0,229,255,0.22)]"
+                  class="px-3 py-1 sm:px-4 sm:py-1.5 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-display font-bold text-[10px] sm:text-xs tracking-[0.11em] uppercase transition-colors"
                 >
                   INSPECT LEDGER
                 </button>
@@ -956,7 +815,7 @@
                 <button
                   id="portal-btn-claim"
                   type="button"
-                  class="px-3.5 py-1 sm:px-4.5 sm:py-1.5 bg-gradient-to-r from-[#00E676] to-[#00E5FF] text-black font-display font-bold text-[10px] sm:text-xs tracking-[0.11em] uppercase hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(0,230,118,0.36)] inline-flex items-center gap-1"
+                  class="px-3.5 py-1 sm:px-4.5 sm:py-1.5 bg-[#00E676] border border-[#00E676] hover:bg-[#00E5FF] hover:border-[#00E5FF] text-black font-display font-bold text-[10px] sm:text-xs tracking-[0.11em] uppercase transition-colors inline-flex items-center gap-1"
                 >
                   <span>CLAIM WAGE (</span>
                   <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200" aria-hidden="true">
@@ -967,27 +826,26 @@
                 </button>
               </div>
 
-              <!-- 5 Quick-Query Chips + [ESC] CLOSE -->
               <div class="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 max-w-[92%]">
-                <button type="button" data-cmd-chip="R01 (ATLAS)" class="portal-cmd-chip px-1.5 py-0.5 bg-[#090909] border border-[#222222] hover:border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#00E5FF] transition-colors">
+                <button type="button" data-cmd-chip="R01 (ATLAS)" class="portal-cmd-chip px-1.5 py-0.5 bg-black border border-[#262626] hover:border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#00E5FF] transition-colors">
                   R01 (ATLAS)
                 </button>
-                <button type="button" data-cmd-chip="R06 (BANKRUPTCY)" class="portal-cmd-chip px-1.5 py-0.5 bg-[#090909] border border-[#222222] hover:border-[#FF3B30] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#FF3B30] transition-colors">
+                <button type="button" data-cmd-chip="R06 (BANKRUPTCY)" class="portal-cmd-chip px-1.5 py-0.5 bg-black border border-[#262626] hover:border-[#FF3B30] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#FF3B30] transition-colors">
                   R06 (BANKRUPTCY)
                 </button>
-                <button type="button" data-cmd-chip="R15 (STANDBY)" class="portal-cmd-chip px-1.5 py-0.5 bg-[#090909] border border-[#222222] hover:border-[#777777] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-white transition-colors">
+                <button type="button" data-cmd-chip="R15 (STANDBY)" class="portal-cmd-chip px-1.5 py-0.5 bg-black border border-[#262626] hover:border-white font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-white transition-colors">
                   R15 (STANDBY)
                 </button>
-                <button type="button" data-cmd-chip="LIFT 40KG R03" class="portal-cmd-chip px-1.5 py-0.5 bg-[#090909] border border-[#222222] hover:border-[#00E676] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#00E676] transition-colors">
+                <button type="button" data-cmd-chip="LIFT 40KG R03" class="portal-cmd-chip px-1.5 py-0.5 bg-black border border-[#262626] hover:border-[#00E676] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#00E676] transition-colors">
                   LIFT 40KG R03
                 </button>
-                <button type="button" data-cmd-chip="VERIFY KIRCHHOFF" class="portal-cmd-chip px-1.5 py-0.5 bg-[#090909] border border-[#222222] hover:border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#00E5FF] transition-colors">
+                <button type="button" data-cmd-chip="VERIFY KIRCHHOFF" class="portal-cmd-chip px-1.5 py-0.5 bg-black border border-[#262626] hover:border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] text-[#B8B8B8] hover:text-[#00E5FF] transition-colors">
                   VERIFY KIRCHHOFF
                 </button>
                 <button
                   id="portal-btn-collapse"
                   type="button"
-                  class="px-1.5 py-0.5 bg-black border border-[#333333] hover:border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] text-[#CCCCCC] hover:text-white transition-colors"
+                  class="px-1.5 py-0.5 bg-black border border-[#444444] hover:border-[#00E5FF] font-mono-opvs text-[9px] sm:text-[10px] text-[#CCCCCC] hover:text-white transition-colors"
                 >
                   [ESC] CLOSE
                 </button>
@@ -1000,7 +858,7 @@
             <button
               id="btn-pure-hud-toggle"
               type="button"
-              class="px-3 py-1.5 rounded-md bg-[#090909] border border-[#222222] hover:border-[#00E5FF]/60 font-mono-opvs text-[11px] tracking-[0.14em] uppercase transition-colors inline-flex items-center gap-1.5"
+              class="px-3 py-1.5 bg-black border border-[#262626] hover:border-[#00E5FF] font-mono-opvs text-[11px] tracking-[0.14em] uppercase transition-colors inline-flex items-center gap-1.5"
               title="Toggle optional rotating polar reticle ticks around the Θ ring"
             >
               <span id="lbl-mode-pure" class="text-white font-bold">PURE</span>
@@ -1011,7 +869,6 @@
 
         </div>
 
-        <!-- Micro-Prompt Beneath Resting Emblem -->
         <p class="resting-caption mt-9 font-mono-opvs text-[11px] tracking-[0.18em] uppercase text-[#7A7A7A] text-center flex items-center justify-center gap-1.5">
           <span>CLICK</span>
           <svg class="theta-sym w-3.5 h-3.5 text-[#00E5FF]" viewBox="0 0 200 200" aria-hidden="true">
@@ -1019,12 +876,11 @@
             <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
           </svg>
           <span>OR PRESS</span>
-          <kbd class="px-1.5 py-0.5 rounded bg-[#090909] border border-[#222222] text-white text-[10px]">/</kbd>
+          <kbd class="px-1.5 py-0.5 bg-black border border-[#333333] text-white text-[10px]">/</kbd>
           <span>TO CLAIM WAGE</span>
         </p>
       </div>
 
-      <!-- FLOATING CRYPTOGRAPHIC INSPECTION / KIRCHHOFF PROOF / PAYSLIP DRAWER -->
       <div
         id="home-result-drawer"
         class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[min(94vw,760px)] max-h-[52vh] overflow-y-auto"
@@ -1034,13 +890,11 @@
     <!-- ========================================================================
          VIEW 1: THE OPVS (#FF3B30) — THERMODYNAMIC AXIOMS & 5-STATE CHROMATIC LAW
          ======================================================================== -->
-    <section id="panel-opvs" role="tabpanel" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
+    <section id="panel-opvs" role="tabpanel" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
 
-      <!-- Hero Banner -->
-      <div class="opvs-card rounded-2xl p-6 sm:p-10 relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[#FF3B30] via-[#FFB300] to-[#00E5FF]"></div>
+      <div class="opvs-card border-t-2 border-t-[#FF3B30] p-6 sm:p-10 relative">
         <div class="max-w-3xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#160A09] border border-[#FF3B30]/40 text-[#FF3B30] font-mono-opvs text-xs">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-black border border-[#FF3B30] text-[#FF3B30] font-mono-opvs text-xs">
             <span>AXIOMATIC MONETARY PHYSICS · OPVS CONSTITUTION</span>
           </div>
           <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.04em] text-white leading-tight">
@@ -1052,84 +906,78 @@
         </div>
       </div>
 
-      <!-- 3 Thermodynamic Axiom Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        <!-- Axiom 01: Physical Parity -->
-        <article class="opvs-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <article class="opvs-card p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-mono-opvs text-xs text-[#00E5FF] font-semibold">AXIOM 01 · PHYSICAL PARITY</span>
               <span class="font-mono-opvs text-[11px] text-[#777777]">INT64 LEDGER</span>
             </div>
             <h2 class="font-display font-bold text-xl tracking-wide text-white">Kilowatt-Hour Equivalence</h2>
-            <div class="p-3.5 rounded-xl bg-black border border-[#222222] font-mono-opvs text-xs sm:text-[13px] text-[#00E5FF] overflow-x-auto">
+            <div class="p-3.5 bg-black border border-[#262626] font-mono-opvs text-xs sm:text-[13px] text-[#00E5FF] overflow-x-auto">
               1 OPVS = <svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>1 = 1 kWh = 3.6 MJ = 1,000,000 µOPVS
             </div>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
               One OPVS equals exactly <span class="font-mono-opvs text-white">3.6 MJ</span> of physical electrical energy (<span class="font-mono-opvs text-white">1 µOPVS = 3.6 J</span>). Storing all balances and task settlements internally as exact integer micro-OPVS (<span class="font-mono-opvs text-white">INT64</span>) guarantees zero floating-point drift across multi-year industrial operations.
             </p>
           </div>
-          <div class="pt-3 border-t border-[#1E1E1E] font-mono-opvs text-[11px] text-[#777777]">
+          <div class="pt-3 border-t border-[#262626] font-mono-opvs text-[11px] text-[#777777]">
             Zero Seigniorage · Zero Unbacked Minting
           </div>
         </article>
 
-        <!-- Axiom 02: Curved Survival Manifold -->
-        <article class="opvs-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+        <article class="opvs-card p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-mono-opvs text-xs text-[#FFB300] font-semibold">AXIOM 02 · SURVIVAL MANIFOLD</span>
               <span class="font-mono-opvs text-[11px] text-[#777777]">ARRHENIUS + τ²</span>
             </div>
             <h2 class="font-display font-bold text-xl tracking-wide text-white">Curved Viability Boundary</h2>
-            <div class="p-3.5 rounded-xl bg-black border border-[#222222] font-mono-opvs text-xs sm:text-[13px] text-[#FFB300] overflow-x-auto">
+            <div class="p-3.5 bg-black border border-[#262626] font-mono-opvs text-xs sm:text-[13px] text-[#FFB300] overflow-x-auto">
               d_S(t) = Y(t) − Y_S(X, Z, τ², T)
             </div>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
               Viability distance <span class="font-mono-opvs text-white">d_S(t)</span> measures net <span class="font-mono-opvs text-white">Y(t)</span> equity above a curved reserve surface <span class="font-mono-opvs text-white">Y_S</span> driven by pack SoC <span class="font-mono-opvs text-white">X</span>, task queue <span class="font-mono-opvs text-white">Z</span>, quadratic joint copper loss <span class="font-mono-opvs text-white">I²R ∝ τ²</span>, and exponential Arrhenius stator winding ageing. Breaching <span class="font-mono-opvs text-white">d_S ≤ 0</span> triggers zero-halt Soft Bankruptcy.
             </p>
           </div>
-          <div class="pt-3 border-t border-[#1E1E1E] font-mono-opvs text-[11px] text-[#777777]">
+          <div class="pt-3 border-t border-[#262626] font-mono-opvs text-[11px] text-[#777777]">
             Overdraft BMS Swap + Safe VLA Rollback · Line Never Halts
           </div>
         </article>
 
-        <!-- Axiom 03: Kirchhoff Substation Closure -->
-        <article class="opvs-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+        <article class="opvs-card p-6 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-mono-opvs text-xs text-[#00E676] font-semibold">AXIOM 03 · KIRCHHOFF CLOSURE</span>
               <span class="font-mono-opvs text-[11px] text-[#777777]">BUSBAR AUDIT</span>
             </div>
             <h2 class="font-display font-bold text-xl tracking-wide text-white">Closed-Site Conservation</h2>
-            <div class="p-3.5 rounded-xl bg-black border border-[#222222] font-mono-opvs text-xs sm:text-[13px] text-[#00E676] overflow-x-auto">
+            <div class="p-3.5 bg-black border border-[#262626] font-mono-opvs text-xs sm:text-[13px] text-[#00E676] overflow-x-auto">
               η · E_substation = Σ <svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>_swap + ΔE_buffer + ε_drift
             </div>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
               Rectifier-adjusted substation intake <span class="font-mono-opvs text-white">η · E_substation</span> continuously reconciles against total settled battery swap debits <span class="font-mono-opvs text-white">Σ Θ_swap</span> plus stationary BMS bay storage change <span class="font-mono-opvs text-white">ΔE_buffer</span> within tight meter tolerance <span class="font-mono-opvs text-white">ε_drift</span>.
             </p>
           </div>
-          <div class="pt-3 border-t border-[#1E1E1E] font-mono-opvs text-[11px] text-[#777777]">
+          <div class="pt-3 border-t border-[#262626] font-mono-opvs text-[11px] text-[#777777]">
             Continuous Physical Metrology Reconciliation
           </div>
         </article>
       </div>
 
-      <!-- 5-State Chromatic Governance Specification Table -->
-      <div class="opvs-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <div class="opvs-card p-6 sm:p-8 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="font-display font-bold text-xl sm:text-2xl text-white tracking-wide">CHROMATIC GOVERNANCE SPECIFICATION</h2>
             <p class="text-xs sm:text-sm text-[#8E8E8E] mt-0.5">Deterministic precedence law mapping hardware telemetry to Raft Quorum voting rights and autonomous supervisor actions.</p>
           </div>
-          <span class="font-mono-opvs text-xs px-3 py-1 rounded-lg bg-black border border-[#222222] text-[#AAAAAA]">PRECEDENCE: GRAY → RED → AMBER → CYAN → GREEN</span>
+          <span class="font-mono-opvs text-xs px-3 py-1 bg-black border border-[#262626] text-[#AAAAAA]">PRECEDENCE: GRAY → RED → AMBER → CYAN → GREEN</span>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-[#222222]">
+        <div class="overflow-x-auto border border-[#262626]">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-black border-b border-[#222222] font-mono-opvs text-[11px] uppercase tracking-[0.12em] text-[#888888]">
+              <tr class="bg-black border-b border-[#262626] font-mono-opvs text-[11px] uppercase tracking-[0.12em] text-[#888888]">
                 <th class="py-3.5 px-4">Chromatic State</th>
                 <th class="py-3.5 px-4">Hex Token</th>
                 <th class="py-3.5 px-4">Physical Telemetry Trigger</th>
@@ -1137,37 +985,37 @@
                 <th class="py-3.5 px-4">Autonomous Supervisor &amp; VLA Action</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#1D1D1D] text-xs sm:text-sm bg-[#060606]">
+            <tbody class="divide-y divide-[#262626] text-xs sm:text-sm bg-black">
               <tr>
-                <td class="py-3.5 px-4 font-display font-bold text-[#00E5FF] whitespace-nowrap">● Cyan Optimal</td>
+                <td class="py-3.5 px-4 font-display font-bold text-[#00E5FF] whitespace-nowrap">■ Cyan Optimal</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#00E5FF</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">balance ≥ <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>85 AND T ≤ 55°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] font-semibold">1 Vote</td>
                 <td class="py-3.5 px-4 text-[#B0B0B0]">Full VLA checkpoint exploration; eligible M2M neighbor credit lender (<svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 tranches).</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-display font-bold text-[#00E676] whitespace-nowrap">● Green Healthy</td>
+                <td class="py-3.5 px-4 font-display font-bold text-[#00E676] whitespace-nowrap">■ Green Healthy</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#00E676</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]"><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>45 ≤ balance &lt; <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>85 AND T ≤ 65°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] font-semibold">1 Vote</td>
                 <td class="py-3.5 px-4 text-[#B0B0B0]">Nominal production cadence; participates in ≥12/16 Quorum VLA policy promotion.</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-display font-bold text-[#FFB300] whitespace-nowrap">● Amber Warm</td>
+                <td class="py-3.5 px-4 font-display font-bold text-[#FFB300] whitespace-nowrap">■ Amber Warm</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#FFB300</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">0 &lt; balance &lt; <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>45 OR 65°C &lt; T ≤ 78°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#00E676] font-semibold">1 Vote</td>
                 <td class="py-3.5 px-4 text-[#B0B0B0]">Conservation mode: peak joint torque τ² capped −18%, geodesic trajectory smoothing, priority BMS bay queue.</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-display font-bold text-[#FF3B30] whitespace-nowrap">● Red Critical</td>
+                <td class="py-3.5 px-4 font-display font-bold text-[#FF3B30] whitespace-nowrap">■ Red Critical</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#FF3B30</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">balance ≤ 0 OR T &gt; 78°C</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#FF3B30] font-semibold">0 Vote</td>
                 <td class="py-3.5 px-4 text-[#B0B0B0]">Soft Bankruptcy: Quorum franchise suspended, emergency BMS swap overdraft authorized, automatic VLA policy rollback to <span class="font-mono-opvs text-white">vla_safe_rollback_1.0</span>.</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-display font-bold text-[#8E8E8E] whitespace-nowrap">● Gray Reserve</td>
+                <td class="py-3.5 px-4 font-display font-bold text-[#8E8E8E] whitespace-nowrap">■ Gray Reserve</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">#525252</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#CCCCCC]">standby === true</td>
                 <td class="py-3.5 px-4 font-mono-opvs text-[#8E8E8E] font-semibold">0 Vote</td>
@@ -1180,16 +1028,13 @@
     </section>
 
     <!-- ========================================================================
-         VIEW 2: ATLAS X DEEP MIND (#00E5FF) — EXECUTIVE ARCHITECTURE BRIEFING,
-         THE ORGANISM TRIAD, PROBLEM->SOLUTION MATRIX & VLA DISPATCHER
+         VIEW 2: ATLAS X DEEP MIND (#00E5FF) — EXECUTIVE ARCHITECTURE BRIEFING
          ======================================================================== -->
-    <section id="panel-atlas" role="tabpanel" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
+    <section id="panel-atlas" role="tabpanel" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
 
-      <!-- 1. Executive Briefing Header Block -->
-      <div class="opvs-card rounded-2xl p-6 sm:p-10 relative overflow-hidden">
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[#00E5FF] via-[#00E676] to-[#FFFFFF]"></div>
+      <div class="opvs-card border-t-2 border-t-[#00E5FF] p-6 sm:p-10 relative">
         <div class="max-w-4xl space-y-3.5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06181E] border border-[#00E5FF]/45 text-[#00E5FF] font-mono-opvs text-xs tracking-[0.08em]">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-black border border-[#00E5FF] text-[#00E5FF] font-mono-opvs text-xs tracking-[0.08em]">
             <span>EXECUTIVE BRIEFING · GOOGLE ROBOTICS &amp; EMBODIED AI DIRECTORS</span>
           </div>
           <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-[0.03em] text-white leading-tight">
@@ -1201,7 +1046,6 @@
         </div>
       </div>
 
-      <!-- 2. SYSTEM COUPLING — THE ORGANISM TRIAD (First in Architectural Order) -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -1212,32 +1056,27 @@
         </div>
 
         <div class="flex flex-col lg:flex-row items-stretch gap-3">
-          <!-- 01 · THE BODY -->
-          <div class="flex-1 opvs-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex-1 opvs-card p-6 space-y-2.5">
             <div class="font-mono-opvs text-xs text-[#00E5FF] font-semibold">01 · THE BODY</div>
             <h3 class="font-display font-bold text-lg text-white">High-DoF Electric Actuation &amp; Fleet Orchestration</h3>
             <p class="text-sm text-[#A6A6A6] leading-relaxed">
               56-DoF electric humanoid telemetry, automated BMS hot-swap bays, joint current/winding thermistors, and hardware safety PLC enforcement.
             </p>
           </div>
-
           <div class="flex lg:hidden items-center justify-center text-[#00E5FF] font-mono-opvs text-xl select-none" aria-hidden="true">↓</div>
           <div class="hidden lg:flex items-center justify-center text-[#00E5FF] font-mono-opvs text-2xl select-none px-1" aria-hidden="true">→</div>
 
-          <!-- 02 · THE MIND -->
-          <div class="flex-1 opvs-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex-1 opvs-card p-6 space-y-2.5">
             <div class="font-mono-opvs text-xs text-[#00E676] font-semibold">02 · THE MIND</div>
             <h3 class="font-display font-bold text-lg text-white">Embodied Foundation VLA Policies</h3>
             <p class="text-sm text-[#A6A6A6] leading-relaxed">
               Gemini Robotics reference VLA layer ingesting live survival distance <span class="font-mono-opvs text-white">d_S</span>; fleet-wide checkpoint promotion strictly gated by Quorum <span class="font-mono-opvs text-white">≥ 12 / 16</span>.
             </p>
           </div>
-
           <div class="flex lg:hidden items-center justify-center text-[#00E676] font-mono-opvs text-xl select-none" aria-hidden="true">↓</div>
           <div class="hidden lg:flex items-center justify-center text-[#00E676] font-mono-opvs text-2xl select-none px-1" aria-hidden="true">→</div>
 
-          <!-- 03 · THE METABOLISM -->
-          <div class="flex-1 opvs-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex-1 opvs-card p-6 space-y-2.5">
             <div class="font-mono-opvs text-xs text-[#FFB300] font-semibold">03 · THE METABOLISM</div>
             <h3 class="font-display font-bold text-lg text-white">OPVS v3.0 Thermodynamic Ledger</h3>
             <p class="text-sm text-[#A6A6A6] leading-relaxed">
@@ -1247,7 +1086,6 @@
         </div>
       </div>
 
-      <!-- 3. DEPLOYMENT ARCHITECTURE — DIRECTOR'S PROBLEM -> SOLUTION MATRIX -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -1257,13 +1095,11 @@
           <span class="font-mono-opvs text-xs text-[#7F7F7F]">FOUNDATION VLA × INDUSTRIAL FLEET REALITY</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-          <!-- 01 · Anti-Reward Hacking ("Zombie Helix") -->
-          <article class="opvs-card rounded-2xl p-6 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="opvs-card p-6 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-opvs text-xs font-bold text-[#FFB300] tracking-[0.1em]">01 · ANTI-REWARD HACKING</span>
-              <span class="font-mono-opvs text-[11px] px-2 py-0.5 rounded bg-[#181205] border border-[#FFB300]/35 text-[#FFB300]">ZOMBIE HELIX</span>
+              <span class="font-mono-opvs text-[11px] px-2 py-0.5 bg-black border border-[#FFB300] text-[#FFB300]">ZOMBIE HELIX</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl text-white">Eliminate VLA Reward Hacking ("Zombie Helix")</h3>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
@@ -1271,11 +1107,10 @@
             </p>
           </article>
 
-          <!-- 02 · Hard Safety Orthogonality (Highlighted #FF3B30 Frame) -->
-          <article class="rounded-2xl bg-[#0D0707] border border-[#FF3B30] p-6 space-y-3 shadow-[0_0_28px_rgba(255,59,48,0.12)]">
+          <article class="bg-black border-2 border-[#FF3B30] p-6 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-opvs text-xs font-bold text-[#FF3B30] tracking-[0.1em]">02 · HARD INVARIANT</span>
-              <span class="font-mono-opvs text-[11px] px-2 py-0.5 rounded bg-black border border-[#FF3B30]/60 text-[#FF3B30]">Safety ⊥ Economics</span>
+              <span class="font-mono-opvs text-[11px] px-2 py-0.5 bg-black border border-[#FF3B30] text-[#FF3B30]">Safety ⊥ Economics</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl text-white">Hard Safety Orthogonality (Safety Envelope ⊥ Economic Objective)</h3>
             <p class="text-sm text-[#CCCCCC] leading-relaxed">
@@ -1283,11 +1118,10 @@
             </p>
           </article>
 
-          <!-- 03 · Zero-Halt Fleet Continuity (Soft Bankruptcy) -->
-          <article class="opvs-card rounded-2xl p-6 space-y-3">
+          <article class="opvs-card p-6 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-opvs text-xs font-bold text-[#00E676] tracking-[0.1em]">03 · PLANT UPTIME</span>
-              <span class="font-mono-opvs text-[11px] px-2 py-0.5 rounded bg-[#07180E] border border-[#00E676]/35 text-[#00E676]">SOFT BANKRUPTCY</span>
+              <span class="font-mono-opvs text-[11px] px-2 py-0.5 bg-black border border-[#00E676] text-[#00E676]">SOFT BANKRUPTCY</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl text-white">Zero-Halt Fleet Continuity (Soft Bankruptcy)</h3>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
@@ -1295,24 +1129,21 @@
             </p>
           </article>
 
-          <!-- 04 · Sub-100ms On-Prem OT-LAN Settlement -->
-          <article class="opvs-card rounded-2xl p-6 space-y-3">
+          <article class="opvs-card p-6 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-opvs text-xs font-bold text-[#00E5FF] tracking-[0.1em]">04 · DETERMINISTIC INFRASTRUCTURE</span>
-              <span class="font-mono-opvs text-[11px] px-2 py-0.5 rounded bg-[#06181E] border border-[#00E5FF]/35 text-[#00E5FF]">&lt;100ms OT-LAN</span>
+              <span class="font-mono-opvs text-[11px] px-2 py-0.5 bg-black border border-[#00E5FF] text-[#00E5FF]">&lt;100ms OT-LAN</span>
             </div>
             <h3 class="font-display font-bold text-lg sm:text-xl text-white">Sub-100ms On-Prem OT-LAN Settlement</h3>
             <p class="text-sm text-[#A8A8A8] leading-relaxed">
               Deterministic local Raft consensus running across factory cell controllers achieves sub-<span class="font-mono-opvs text-white">100 ms</span> finality on an exact signed integer <span class="font-mono-opvs text-white">µOPVS</span> ledger—operating completely air-gapped with zero cloud latency dependency, zero blockchain speculation, and zero gas fees.
             </p>
           </article>
-
         </div>
       </div>
 
-      <!-- 4. Interactive Director's VLA Checkpoint Grounding & Mission Dispatcher -->
-      <div class="opvs-card rounded-2xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#222222]">
+      <div class="opvs-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#262626]">
           <div>
             <h2 class="font-display font-bold text-xl sm:text-2xl text-white tracking-wide">DIRECTOR'S VLA CHECKPOINT GROUNDING &amp; MISSION DISPATCHER</h2>
             <p class="text-xs sm:text-sm text-[#8E8E8E]">Stress-test foundation VLA policy economics live against any unit in the 4×4 Simulator fleet.</p>
@@ -1321,10 +1152,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-          <!-- Left Controls (7 Cols) -->
-          <div class="lg:col-span-7 space-y-5">
-            <!-- Custom Target Robot Dropdown (R01–R16) -->
+          <div class="lg:col-span-7 space-y-4">
             <div class="relative" id="vla-unit-dropdown-wrap">
               <label class="block text-xs font-mono-opvs uppercase tracking-[0.14em] text-[#8E8E8E] mb-2">TARGET SIMULATOR FLEET UNIT (R01–R16)</label>
               <button
@@ -1332,7 +1160,7 @@
                 type="button"
                 aria-haspopup="listbox"
                 aria-expanded="false"
-                class="w-full px-4 py-3 rounded-xl bg-black border border-[#222222] hover:border-[#00E5FF] text-left font-mono-opvs text-xs sm:text-sm text-white flex items-center justify-between transition-colors"
+                class="w-full px-4 py-3 bg-black border border-[#333333] hover:border-[#00E5FF] text-left font-mono-opvs text-xs sm:text-sm text-white flex items-center justify-between transition-colors"
               >
                 <span id="vla-unit-trigger-label" class="flex items-center gap-2.5"></span>
                 <span class="text-[#888888]">▾</span>
@@ -1340,12 +1168,11 @@
               <div
                 id="vla-unit-listbox"
                 role="listbox"
-                class="hidden absolute z-30 mt-1.5 w-full max-h-64 overflow-y-auto rounded-xl bg-[#080808] border border-[#2A2A2A] shadow-2xl divide-y divide-[#1A1A1A]"
+                class="hidden absolute z-30 mt-1 w-full max-h-64 overflow-y-auto bg-black border border-[#FFFFFF] divide-y divide-[#262626]"
               ></div>
             </div>
 
-            <!-- Slider 1: Task Output Value Θ1.0–Θ15.0 -->
-            <div class="bg-[#050505] border border-[#222222] rounded-xl p-4 space-y-2.5">
+            <div class="bg-black border border-[#262626] p-4 space-y-2.5">
               <div class="flex items-center justify-between font-mono-opvs text-xs">
                 <label for="slider-task-gross" class="text-[#B0B0B0] inline-flex items-center gap-1">
                   <span>1. TASK OUTPUT VALUE (</span>
@@ -1364,8 +1191,7 @@
               </div>
             </div>
 
-            <!-- Slider 2: Battery Swap Energy 1.0–6.0 kWh -->
-            <div class="bg-[#050505] border border-[#222222] rounded-xl p-4 space-y-2.5">
+            <div class="bg-black border border-[#262626] p-4 space-y-2.5">
               <div class="flex items-center justify-between font-mono-opvs text-xs">
                 <label for="slider-swap-kwh" class="text-[#B0B0B0]">2. BATTERY SWAP ENERGY (1.0–6.0 kWh)</label>
                 <span id="slider-swap-kwh-val" class="text-[#00E5FF] font-bold text-sm">2.4 kWh</span>
@@ -1378,8 +1204,7 @@
               </div>
             </div>
 
-            <!-- Slider 3: Joint Torque & Winding Temp 45°C–90°C -->
-            <div class="bg-[#050505] border border-[#222222] rounded-xl p-4 space-y-2.5">
+            <div class="bg-black border border-[#262626] p-4 space-y-2.5">
               <div class="flex items-center justify-between font-mono-opvs text-xs">
                 <label for="slider-winding-temp" class="text-[#B0B0B0]">3. JOINT TORQUE &amp; WINDING TEMP (45°C–90°C)</label>
                 <span id="slider-winding-temp-val" class="text-[#FFB300] font-bold text-sm">54°C</span>
@@ -1393,16 +1218,15 @@
             </div>
           </div>
 
-          <!-- Right Appraisal & Dispatch Card (5 Cols) -->
-          <div class="lg:col-span-5 bg-[#050505] border border-[#222222] rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="lg:col-span-5 bg-black border border-[#333333] p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono-opvs text-xs uppercase tracking-[0.14em] text-[#888888]">DIRECTOR'S VERDICT</span>
-              <span id="vla-verdict-badge" class="font-mono-opvs text-[11px] font-bold px-2.5 py-1 rounded-lg">
+              <span id="vla-verdict-badge" class="font-mono-opvs text-[11px] font-bold px-2.5 py-1">
                 PROMOTE CHECKPOINT
               </span>
             </div>
 
-            <div class="space-y-2.5 font-mono-opvs text-xs sm:text-sm border-y border-[#1E1E1E] py-4">
+            <div class="space-y-2.5 font-mono-opvs text-xs sm:text-sm border-y border-[#262626] py-4">
               <div class="flex items-center justify-between">
                 <span class="text-[#999999]">Gross Wage</span>
                 <span id="vla-calc-gross" class="text-[#00E676] font-semibold"></span>
@@ -1415,7 +1239,7 @@
                 <span class="text-[#999999]">Exponential Arrhenius Thermal Wear</span>
                 <span id="vla-calc-wear" class="text-[#FFB300]"></span>
               </div>
-              <div class="pt-2.5 border-t border-[#1A1A1A] flex items-baseline justify-between">
+              <div class="pt-2.5 border-t border-[#262626] flex items-baseline justify-between">
                 <span class="text-white font-semibold">Net Margin (Δ<svg class="theta-sym w-3.5 h-3.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>)</span>
                 <div class="text-right">
                   <div id="vla-calc-net" class="text-xl font-bold"></div>
@@ -1429,336 +1253,331 @@
             <button
               id="btn-dispatch-vla-mission"
               type="button"
-              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#00E5FF] to-[#00E676] text-black font-display font-bold text-xs sm:text-sm tracking-[0.1em] uppercase hover:brightness-110 active:scale-[0.99] transition-all shadow-[0_0_24px_rgba(0,229,255,0.24)]"
+              class="w-full py-3 px-4 bg-[#00E5FF] border border-[#00E5FF] hover:bg-[#00E676] hover:border-[#00E676] text-black font-display font-bold text-xs sm:text-sm tracking-[0.1em] uppercase transition-colors"
             >
               ⚡ DISPATCH &amp; SETTLE ON TARGET UNIT
             </button>
 
-            <div id="vla-dispatch-feedback" class="hidden rounded-xl bg-[#0A1812] border border-[#00E676]/45 p-3.5 font-mono-opvs text-xs space-y-2"></div>
+            <div id="vla-dispatch-feedback" class="hidden bg-black border border-[#00E676] p-3.5 font-mono-opvs text-xs space-y-2"></div>
           </div>
         </div>
       </div>
 
-      <!-- 5. Integration Pipeline Strip + Single-Source Whitepaper JSON Contract Jump -->
-      <div class="opvs-card rounded-2xl p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div class="opvs-card p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2 font-mono-opvs text-xs">
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-white">Fleet Controller</span>
+          <span class="px-3 py-1.5 bg-black border border-[#262626] text-white">Fleet Controller</span>
           <span class="text-[#00E5FF]">→</span>
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-[#00E676]">VLA Policy Wrapper</span>
+          <span class="px-3 py-1.5 bg-black border border-[#262626] text-[#00E676]">VLA Policy Wrapper</span>
           <span class="text-[#00E5FF]">→</span>
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-[#00E5FF]">OPVS OT-LAN Raft</span>
+          <span class="px-3 py-1.5 bg-black border border-[#262626] text-[#00E5FF]">OPVS OT-LAN Raft</span>
           <span class="text-[#00E5FF]">→</span>
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#222222] text-[#FFB300]">Substation Meter</span>
+          <span class="px-3 py-1.5 bg-black border border-[#262626] text-[#FFB300]">Substation Meter</span>
         </div>
 
         <button
           id="btn-jump-whitepaper-json"
           type="button"
-          class="px-4 py-2 rounded-xl bg-black border border-[#00E5FF]/50 hover:border-[#00E5FF] text-[#00E5FF] hover:bg-[#00E5FF]/10 font-mono-opvs text-xs font-semibold transition-colors self-start xl:self-auto"
+          class="px-4 py-2 bg-black border border-[#00E5FF] text-[#00E5FF] hover:bg-[#00E5FF] hover:text-black font-mono-opvs text-xs font-semibold transition-colors self-start xl:self-auto"
         >
           VIEW FULL application/opvs+json CONTRACT IN WHITEPAPER →
         </button>
       </div>
 
-      <!-- 6. Subtle 1-Line Reference Note (Full Trademark Notice resides exclusively in WHITEPAPER) -->
       <p class="font-mono-opvs text-[11px] text-[#6E6E6E] text-center">
         Independent reference architecture citing public disclosures only — see full non-affiliation &amp; trademark notice in WHITEPAPER.
       </p>
     </section>
 
     <!-- ========================================================================
-         VIEW 3: SIMULATOR (#00E676) — 1/3 INSPECTOR + 2/3 4×4 OPUS MATRIX,
-         QUORUM GOVERNANCE & LIVE KIRCHHOFF SUBSTATION OSCILLOSCOPE
+         VIEW 3: SIMULATOR (#00E676) — FULL-SCREEN FIT (ZERO SCROLL ON DESKTOP)
          ======================================================================== -->
-    <section id="panel-simulator" role="tabpanel" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <section
+      id="panel-simulator"
+      role="tabpanel"
+      class="hidden max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-2 lg:h-[calc(100vh-53px)] lg:overflow-hidden"
+    >
+      <div class="flex flex-col gap-2 lg:h-full">
 
-      <!-- Historical Latin Motto Crown Banner (EXCLUSIVE TO SIMULATOR VIEW) -->
-      <div class="text-center">
-        <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] tracking-[0.14em] uppercase text-white leading-tight">
-          DIGNUS <span class="text-[#00E676]">OPERARIUS</span> MERCEDE <span class="text-[#00E5FF]">SVA</span>
-        </h1>
-      </div>
+        <!-- Compact Motto Crown Line -->
+        <div class="flex flex-wrap items-center justify-between gap-2 shrink-0 border-b border-[#262626] pb-1.5">
+          <h1 class="font-display font-bold text-base sm:text-lg lg:text-xl tracking-[0.14em] uppercase text-white leading-none">
+            DIGNUS <span class="text-[#00E676]">OPERARIUS</span> MERCEDE <span class="text-[#00E5FF]">SVA</span>
+          </h1>
+          <span class="font-mono-opvs text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7A7A7A]">
+            4×4 OPUS MATRIX · OT-LAN RAFT RING
+          </span>
+        </div>
 
-      <!-- 12-COLUMN TACTICAL SPLIT: LEFT 1/3 WHITE-FRAMED INSPECTOR + RIGHT 2/3 WHITE-FRAMED 4×4 MATRIX -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- MAIN SPLIT (FLEX-1 MIN-H-0): LEFT 1/3 INSPECTOR + RIGHT 2/3 4×4 MATRIX -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:flex-1 lg:min-h-0 items-stretch">
 
-        <!-- LEFT 1/3 (lg:col-span-4): 1.5px solid #FFFFFF Unit Inspector -->
-        <aside class="lg:col-span-4 inspector-white-frame rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
+          <!-- LEFT 1/3 (lg:col-span-4): Compact 1.5px #FFFFFF Unit Inspector -->
+          <aside class="lg:col-span-4 inspector-white-frame p-3 sm:p-3.5 flex flex-col justify-between gap-2.5 lg:min-h-0 lg:overflow-y-auto">
             <!-- Unit Header -->
-            <div class="pb-3.5 border-b border-[#222222] space-y-2">
+            <div class="pb-2 border-b border-[#262626] space-y-1 shrink-0">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-baseline gap-2.5">
-                  <span id="insp-id" class="font-display font-bold text-3xl text-white tracking-wider">R01</span>
-                  <span id="insp-wallet" class="font-mono-opvs text-xs text-[#9A9A9A]">wlt_opus_r01</span>
+                <div class="flex items-baseline gap-2 min-w-0">
+                  <span id="insp-id" class="font-display font-bold text-xl xl:text-2xl text-white tracking-wider leading-none">R01</span>
+                  <span id="insp-wallet" class="font-mono-opvs text-[11px] text-[#9A9A9A] truncate">wlt_opus_r01</span>
                 </div>
-                <div id="insp-status-pill" class="px-2.5 py-1 rounded font-mono-opvs text-[11px] font-bold">
+                <div id="insp-status-pill" class="px-2 py-0.5 font-mono-opvs text-[10px] font-bold shrink-0">
                   OPTIMAL · 1 VOTE
                 </div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span id="insp-role" class="font-display text-xs uppercase tracking-[0.1em] text-[#B0B0B0]">Atlas 56-DoF Manipulator</span>
-                <span id="insp-policy" class="font-mono-opvs text-[11px] px-2 py-0.5 rounded bg-black border border-[#222222] text-[#00E5FF]">vla_gemini_3.4.2</span>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span id="insp-role" class="font-display text-[11px] uppercase tracking-[0.08em] text-[#B0B0B0] truncate">Atlas 56-DoF Manipulator</span>
+                <span id="insp-policy" class="font-mono-opvs text-[10px] px-1.5 py-0.5 bg-black border border-[#262626] text-[#00E5FF]">vla_gemini_3.4.2</span>
               </div>
             </div>
 
-            <!-- Telemetry Readout Stack -->
-            <div class="space-y-4">
-              <!-- 1. Hardware Wallet Equity -->
-              <div>
-                <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#00E5FF]">
-                  HARDWARE WALLET EQUITY
+            <!-- Compact 2-Column Telemetry Grid -->
+            <div class="grid grid-cols-2 gap-2 flex-1 content-start">
+              <!-- 1. Hardware Wallet Equity (Full Width) -->
+              <div class="col-span-2 p-2 bg-black border border-[#262626] flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-[#00E5FF]">
+                    HARDWARE WALLET EQUITY
+                  </div>
+                  <div id="insp-theta-bal" class="font-mono-opvs font-bold text-lg xl:text-xl text-white leading-tight mt-0.5"></div>
                 </div>
-                <div id="insp-theta-bal" class="font-mono-opvs font-bold text-2xl text-white mt-0.5"></div>
-                <div id="insp-kwh-mj" class="font-mono-opvs text-sm text-[#DCDCDC] mt-0.5">
-                  98.00 kWh · 352.8 MJ
-                </div>
-                <div id="insp-micro" class="font-mono-opvs text-xs text-[#9A9A9A]">
-                  98,000,000 µOPVS
+                <div class="text-right">
+                  <div id="insp-kwh-mj" class="font-mono-opvs text-[11px] xl:text-xs text-[#DCDCDC]">
+                    98.00 kWh · 352.8 MJ
+                  </div>
+                  <div id="insp-micro" class="font-mono-opvs text-[10px] text-[#8E8E8E]">
+                    98,000,000 µOPVS
+                  </div>
                 </div>
               </div>
 
               <!-- 2. Battery Pack SoC -->
-              <div>
-                <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#00E676]">
+              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
+                <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-[#00E676]">
                   BATTERY PACK SoC
                 </div>
-                <div class="flex items-center justify-between gap-3 mt-0.5">
-                  <span id="insp-soc-val" class="font-mono-opvs font-bold text-xl text-white">88%</span>
-                  <div class="flex-1 h-2 bg-[#161616] rounded-full overflow-hidden">
+                <div class="flex items-center gap-2 mt-1">
+                  <span id="insp-soc-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none">88%</span>
+                  <div class="flex-1 h-2 bg-black border border-[#333333] overflow-hidden">
                     <div id="insp-soc-bar" class="h-full bg-[#00E676] transition-all duration-300" style="width: 88%"></div>
                   </div>
                 </div>
-                <div class="font-mono-opvs text-xs text-[#BDBDBD] mt-0.5">5.0 kWh Hot-Swap Pack</div>
+                <div class="font-mono-opvs text-[10px] text-[#8E8E8E] mt-1">5.0 kWh Hot-Swap</div>
               </div>
 
               <!-- 3. Net Shift Flux -->
-              <div>
-                <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#FFB300]">
+              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
+                <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-[#FFB300]">
                   NET SHIFT FLUX
                 </div>
-                <div id="insp-flux-val" class="font-mono-opvs font-bold text-xl text-white mt-0.5"></div>
-                <div class="font-mono-opvs text-xs text-[#BDBDBD]">Per 4h Autonomous Cycle</div>
+                <div id="insp-flux-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none mt-1"></div>
+                <div class="font-mono-opvs text-[10px] text-[#8E8E8E] mt-1">Per 4h Autonomous Cycle</div>
               </div>
 
               <!-- 4. Actuator Temp -->
-              <div>
-                <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#FF3B30]">
-                  ACTUATOR TEMP
+              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-display font-bold text-[10px] uppercase tracking-[0.1em] text-[#FF3B30]">ACTUATOR TEMP</span>
+                  <span class="font-mono-opvs text-[9px] text-[#888888]">≤78°C</span>
                 </div>
-                <div class="font-mono-opvs font-bold text-xs text-white tracking-wider mt-0.5">LIMIT 78°C</div>
-                <div class="flex items-baseline gap-2.5 mt-0.5">
-                  <span id="insp-temp-val" class="font-mono-opvs font-bold text-xl text-white">46°C</span>
-                  <span id="insp-temp-note" class="font-mono-opvs text-xs text-[#BDBDBD]">Nominal Stator Winding</span>
-                </div>
+                <div id="insp-temp-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none mt-1">46°C</div>
+                <div id="insp-temp-note" class="font-mono-opvs text-[10px] text-[#9E9E9E] truncate mt-1">Nominal Stator Winding</div>
               </div>
 
               <!-- 5. Survival Buffer d_S -->
-              <div>
-                <div class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-white">
+              <div class="p-2 bg-black border border-[#262626] flex flex-col justify-between">
+                <div class="font-display font-bold text-[10px] uppercase tracking-[0.12em] text-white">
                   SURVIVAL BUFFER d_S
                 </div>
-                <div id="insp-ds-val" class="font-mono-opvs font-bold text-xl text-white mt-0.5"></div>
-                <div id="insp-tau-liability" class="font-mono-opvs text-xs text-[#9E9E9E] mt-0.5">
+                <div id="insp-ds-val" class="font-mono-opvs font-bold text-base xl:text-lg text-white leading-none mt-1"></div>
+                <div id="insp-tau-liability" class="font-mono-opvs text-[10px] text-[#9E9E9E] truncate mt-1">
                   τ² 24.0 · Peer L: 0.0
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- 2×2 Human-on-the-Loop Intervention Buttons -->
-          <div class="pt-4 border-t border-[#222222] space-y-2">
-            <div class="font-mono-opvs text-[10px] uppercase tracking-[0.14em] text-[#7A7A7A]">
-              HUMAN-ON-THE-LOOP INTERVENTIONS
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                id="unit-btn-reward"
-                type="button"
-                class="px-2.5 py-2.5 rounded-lg bg-[#08160F] border border-[#00E676]/45 hover:border-[#00E676] text-[#00E676] font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-all flex items-center justify-center gap-0.5"
-              >
-                <span>+</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>6 TASK REWARD</span>
-              </button>
-
-              <button
-                id="unit-btn-swap"
-                type="button"
-                class="px-2.5 py-2.5 rounded-lg bg-[#071419] border border-[#00E5FF]/45 hover:border-[#00E5FF] text-[#00E5FF] font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-all flex items-center justify-center gap-0.5"
-              >
-                <span>−</span><svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>4 BATTERY SWAP</span>
-              </button>
-
-              <button
-                id="unit-btn-heat"
-                type="button"
-                class="px-2.5 py-2.5 rounded-lg bg-[#191105] border border-[#FFB300]/45 hover:border-[#FFB300] text-[#FFB300] font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-all"
-              >
-                +12°C HEAT LOAD
-              </button>
-
-              <button
-                id="unit-btn-standby"
-                type="button"
-                class="px-2.5 py-2.5 rounded-lg bg-[#121212] border border-[#333333] hover:border-[#00E5FF] text-[#E6E6E6] font-display font-bold text-[11px] tracking-[0.06em] uppercase transition-all"
-              >
-                STANDBY / WAKE
-              </button>
-            </div>
-          </div>
-        </aside>
-
-        <!-- RIGHT 2/3 (lg:col-span-8): 1.5px solid #FFFFFF 4×4 Opus Matrix Frame -->
-        <div class="lg:col-span-8 opus-matrix-frame rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4">
-
-          <!-- Fleet Quorum Balance Header -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#1E1E1E]">
-            <div class="flex flex-wrap items-baseline gap-2.5">
-              <span id="fleet-quorum-balance" class="font-mono-opvs font-bold text-2xl sm:text-3xl text-white"></span>
-              <span class="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-[#8E8E8E]">FLEET QUORUM BALANCE</span>
-              <span id="fleet-quorum-micro" class="font-mono-opvs text-[11px] text-[#666666] hidden xl:inline"></span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <div id="quorum-votes-badge" class="px-3 py-1.5 rounded-lg bg-[#00E676]/10 border border-[#00E676]/45 text-[#00E676] font-mono-opvs text-[11px] font-semibold">
-                13 / 16 QUORUM VOTES ACTIVE
+            <!-- 2×2 Human-on-the-Loop Intervention Buttons -->
+            <div class="pt-2 border-t border-[#262626] space-y-1.5 shrink-0">
+              <div class="font-mono-opvs text-[9px] uppercase tracking-[0.14em] text-[#7A7A7A]">
+                HUMAN-ON-THE-LOOP INTERVENTIONS
               </div>
-              <div id="shift-cycle-badge" class="px-2.5 py-1.5 rounded-lg bg-[#090909] border border-[#222222] text-[#CCCCCC] font-mono-opvs text-[11px]">
-                Shift Cycle #0
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  id="unit-btn-reward"
+                  type="button"
+                  class="px-2 py-1.5 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
+                >
+                  <span>+</span><svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>6 TASK REWARD</span>
+                </button>
+
+                <button
+                  id="unit-btn-swap"
+                  type="button"
+                  class="px-2 py-1.5 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors flex items-center justify-center gap-0.5"
+                >
+                  <span>−</span><svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg><span>4 BATTERY SWAP</span>
+                </button>
+
+                <button
+                  id="unit-btn-heat"
+                  type="button"
+                  class="px-2 py-1.5 bg-black border border-[#FFB300] hover:bg-[#FFB300] text-[#FFB300] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors"
+                >
+                  +12°C HEAT LOAD
+                </button>
+
+                <button
+                  id="unit-btn-standby"
+                  type="button"
+                  class="px-2 py-1.5 bg-black border border-[#525252] hover:border-white hover:bg-white text-[#E6E6E6] hover:text-black font-display font-bold text-[10px] xl:text-[11px] tracking-[0.06em] uppercase transition-colors"
+                >
+                  STANDBY / WAKE
+                </button>
               </div>
             </div>
-          </div>
+          </aside>
 
-          <!-- Filter Indicator Line -->
-          <div class="flex items-center justify-between gap-2 -mt-1">
-            <span class="font-display font-semibold text-[11px] uppercase tracking-[0.16em] text-[#8A8A8A]">
-              4×4 OPUS MATRIX · OT-LAN RAFT RING
-            </span>
-            <div class="flex items-center gap-3">
-              <span id="matrix-filter-indicator" class="font-mono-opvs text-[11px] text-[#7A7A7A]">ALL 16 CELLS LIVE</span>
-              <button id="clear-state-filter-btn" type="button" class="hidden font-mono-opvs text-[11px] text-[#00E5FF] hover:underline">
-                SHOW ALL 16
-              </button>
+          <!-- RIGHT 2/3 (lg:col-span-8): 1.5px #FFFFFF Adaptive 4×4 Matrix Frame -->
+          <div class="lg:col-span-8 opus-matrix-frame p-3 sm:p-3.5 flex flex-col gap-2 lg:min-h-0">
+
+            <!-- Fleet Quorum Balance Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#262626] shrink-0">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <span id="fleet-quorum-balance" class="font-mono-opvs font-bold text-xl sm:text-2xl text-white leading-none"></span>
+                <span class="font-display font-bold text-[10px] uppercase tracking-[0.14em] text-[#8E8E8E]">FLEET QUORUM</span>
+                <span id="fleet-quorum-micro" class="font-mono-opvs text-[10px] text-[#666666] hidden xl:inline"></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="matrix-filter-indicator" class="font-mono-opvs text-[10px] text-[#7A7A7A] mr-1">ALL 16 LIVE</span>
+                <button id="clear-state-filter-btn" type="button" class="hidden font-mono-opvs text-[10px] text-[#00E5FF] hover:underline mr-1">
+                  SHOW ALL
+                </button>
+                <div id="quorum-votes-badge" class="px-2.5 py-1 bg-black border border-[#00E676] text-[#00E676] font-mono-opvs text-[10px] font-semibold">
+                  13 / 16 QUORUM VOTES ACTIVE
+                </div>
+                <div id="shift-cycle-badge" class="px-2 py-1 bg-black border border-[#262626] text-[#CCCCCC] font-mono-opvs text-[10px]">
+                  Shift Cycle #0
+                </div>
+              </div>
             </div>
+
+            <!-- 16 Strict 90-Degree Adaptive Robot Tiles (4 cols × 4 rows) -->
+            <div
+              id="opus-matrix-grid"
+              class="grid grid-cols-4 lg:grid-rows-4 gap-1.5 sm:gap-2 flex-1 min-h-0"
+              role="grid"
+              aria-label="4 by 4 Opus Robot Fleet Matrix"
+            ></div>
           </div>
-
-          <!-- 16 Aspect-Square Squircle Robot Tiles (4×4 Grid) -->
-          <div
-            id="opus-matrix-grid"
-            class="grid grid-cols-4 gap-2 sm:gap-3 my-auto"
-            role="grid"
-            aria-label="4 by 4 Opus Robot Fleet Matrix"
-          ></div>
-        </div>
-      </div>
-
-      <!-- 6 QUORUM GOVERNANCE CONTROLS + CLICKABLE 5-STATE SIGNAL KEY FILTER BAR -->
-      <div class="opvs-card rounded-xl p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          <button
-            id="btn-promote-vla"
-            type="button"
-            class="px-3 py-2.5 rounded-lg bg-[#0B1912] border border-[#00E676]/50 hover:border-[#00E676] text-[#00E676] font-display font-bold text-xs tracking-[0.08em] uppercase transition-all flex flex-col items-center justify-center leading-tight"
-          >
-            <span>PROMOTE VLA POLICY</span>
-            <span id="promote-vla-status" class="font-mono-opvs text-[10px] opacity-85 mt-0.5">13/16 READY</span>
-          </button>
-
-          <button
-            id="btn-peer-rescue"
-            type="button"
-            class="px-3 py-2.5 rounded-lg bg-[#08161C] border border-[#00E5FF]/50 hover:border-[#00E5FF] text-[#00E5FF] font-display font-bold text-xs tracking-[0.08em] uppercase transition-all flex flex-col items-center justify-center leading-tight"
-          >
-            <span>M2M PEER RESCUE</span>
-            <span class="font-mono-opvs text-[10px] opacity-85 mt-0.5 inline-flex items-center gap-0.5">
-              +<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 CREDIT
-            </span>
-          </button>
-
-          <button
-            id="btn-auto-shift"
-            type="button"
-            class="px-3 py-2.5 rounded-lg bg-[#111111] border border-[#222222] hover:border-[#00E676] text-white font-display font-bold text-xs tracking-[0.08em] uppercase transition-all"
-          >
-            ▶ AUTO-SHIFT
-          </button>
-
-          <button
-            id="btn-step-shift"
-            type="button"
-            class="px-3 py-2.5 rounded-lg bg-[#111111] border border-[#222222] hover:border-[#00E5FF] text-white font-display font-bold text-xs tracking-[0.08em] uppercase transition-all"
-          >
-            ⚡ STEP 4H SHIFT
-          </button>
-
-          <button
-            id="btn-thermal-surge"
-            type="button"
-            class="px-3 py-2.5 rounded-lg bg-[#160A09] border border-[#FF3B30]/45 hover:border-[#FF3B30] text-[#FF3B30] font-display font-bold text-xs tracking-[0.08em] uppercase transition-all"
-          >
-            ⚠️ THERMAL SURGE
-          </button>
-
-          <button
-            id="btn-reset-fleet"
-            type="button"
-            class="px-3 py-2.5 rounded-lg bg-[#111111] border border-[#222222] hover:border-[#00E5FF] text-[#D4D4D4] hover:text-white font-display font-bold text-xs tracking-[0.08em] uppercase transition-all flex items-center justify-center gap-1"
-          >
-            <span>↺ RESET TO</span>
-            <svg class="theta-sym w-3 h-3" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>
-            <span>999</span>
-          </button>
         </div>
 
-        <!-- Clickable 5-State Signal Key Filter Bar -->
-        <div id="signal-key-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
-      </div>
+        <!-- COMPACT GOVERNANCE CONTROLS + 5-STATE SIGNAL KEY FILTER BAR -->
+        <div class="opvs-card p-2 space-y-1.5 shrink-0">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+            <button
+              id="btn-promote-vla"
+              type="button"
+              class="px-2 py-1.5 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors flex flex-col items-center justify-center leading-tight"
+            >
+              <span>PROMOTE VLA POLICY</span>
+              <span id="promote-vla-status" class="font-mono-opvs text-[9px] opacity-85">13/16 READY</span>
+            </button>
 
-      <!-- BOTTOM 2-COLUMN TELEMETRY DECK: LIVE KIRCHHOFF SCOPE + 6-LINE RAFT LOG -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-        <!-- 1. Live HTML5 Canvas Kirchhoff Substation Oscilloscope -->
-        <div class="lg:col-span-6 opvs-card rounded-xl p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="font-display font-bold text-xs uppercase tracking-[0.14em] text-white">
-                KIRCHHOFF SUBSTATION OSCILLOSCOPE
-              </div>
-              <div class="font-mono-opvs text-[11px] text-[#858585] mt-0.5 flex flex-wrap items-center gap-3">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-[#00E5FF]"></span>η · E_substation</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-[#00E676]"></span>Σ <svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>_swap + ΔE_buffer</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <span id="kirchhoff-drift-readout" class="font-mono-opvs text-[11px] px-2.5 py-1 rounded bg-[#00E676]/10 border border-[#00E676]/35 text-[#00E676]">
-                ε_drift: +0.002 kWh
+            <button
+              id="btn-peer-rescue"
+              type="button"
+              class="px-2 py-1.5 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors flex flex-col items-center justify-center leading-tight"
+            >
+              <span>M2M PEER RESCUE</span>
+              <span class="font-mono-opvs text-[9px] opacity-85 inline-flex items-center gap-0.5">
+                +<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>10.0 CREDIT
               </span>
-              <button
-                id="btn-test-drift"
-                type="button"
-                class="font-mono-opvs text-[11px] px-2.5 py-1 rounded bg-[#141414] border border-[#222222] hover:border-[#FF3B30] text-[#CCCCCC] hover:text-[#FF3B30] transition-colors"
-              >
-                TEST DRIFT
-              </button>
+            </button>
+
+            <button
+              id="btn-auto-shift"
+              type="button"
+              class="px-2 py-1.5 bg-black border border-[#333333] hover:border-[#00E676] text-white hover:text-[#00E676] font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors"
+            >
+              ▶ AUTO-SHIFT
+            </button>
+
+            <button
+              id="btn-step-shift"
+              type="button"
+              class="px-2 py-1.5 bg-black border border-[#333333] hover:border-[#00E5FF] text-white hover:text-[#00E5FF] font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors"
+            >
+              ⚡ STEP 4H SHIFT
+            </button>
+
+            <button
+              id="btn-thermal-surge"
+              type="button"
+              class="px-2 py-1.5 bg-black border border-[#FF3B30] hover:bg-[#FF3B30] text-[#FF3B30] hover:text-black font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors"
+            >
+              ⚠️ THERMAL SURGE
+            </button>
+
+            <button
+              id="btn-reset-fleet"
+              type="button"
+              class="px-2 py-1.5 bg-black border border-[#333333] hover:border-white text-[#D4D4D4] hover:text-white font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors flex items-center justify-center gap-1"
+            >
+              <span>↺ RESET TO</span>
+              <svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>
+              <span>999</span>
+            </button>
+          </div>
+
+          <div id="signal-key-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <!-- BOTTOM 2-COLUMN TELEMETRY DECK (COMPACT HEIGHT FOR SINGLE-SCREEN FIT) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 shrink-0 lg:h-[138px]">
+
+          <!-- 1. Live HTML5 Canvas Kirchhoff Substation Oscilloscope -->
+          <div class="lg:col-span-6 opvs-card p-2.5 flex flex-col gap-1.5 min-h-[138px] lg:min-h-0 lg:h-full">
+            <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                <span class="font-display font-bold text-[11px] uppercase tracking-[0.13em] text-white">
+                  KIRCHHOFF OSCILLOSCOPE
+                </span>
+                <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2 h-0.5 bg-[#00E5FF]"></span>η·E_sub</span>
+                <span class="font-mono-opvs text-[10px] text-[#858585] inline-flex items-center gap-1"><span class="w-2 h-0.5 bg-[#00E676]"></span>Σ<svg class="theta-sym w-2.5 h-2.5" viewBox="0 0 200 200"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>+ΔE</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <span id="kirchhoff-drift-readout" class="font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#00E676] text-[#00E676]">
+                  ε_drift: +0.002 kWh
+                </span>
+                <button
+                  id="btn-test-drift"
+                  type="button"
+                  class="font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#333333] hover:border-[#FF3B30] text-[#CCCCCC] hover:text-[#FF3B30] transition-colors"
+                >
+                  TEST DRIFT
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full flex-1 min-h-[82px] bg-black border border-[#262626] overflow-hidden relative">
+              <canvas id="kirchhoff-canvas" class="block w-full h-full"></canvas>
             </div>
           </div>
 
-          <div class="w-full h-36 rounded-lg bg-black border border-[#1E1E1E] overflow-hidden relative">
-            <canvas id="kirchhoff-canvas" class="block w-full h-full"></canvas>
+          <!-- 2. 6-Line Timestamped OT-LAN Raft Settlement Log -->
+          <div class="lg:col-span-6 opvs-card p-2.5 flex flex-col gap-1.5 min-h-[138px] lg:min-h-0 lg:h-full">
+            <div class="flex items-center justify-between text-[10px] font-mono-opvs uppercase tracking-[0.13em] text-[#888888] shrink-0">
+              <span>OT-LAN RAFT SETTLEMENT LOG (6-LINE RING)</span>
+              <span class="text-[#00E676]">■ DETERMINISTIC &lt;100ms</span>
+            </div>
+            <div
+              id="settlement-terminal"
+              class="flex-1 min-h-0 overflow-hidden bg-black border border-[#262626] px-2.5 py-1.5 font-mono-opvs text-[10.5px] leading-[1.32] flex flex-col justify-between"
+            ></div>
           </div>
         </div>
 
-        <!-- 2. 6-Line Timestamped OT-LAN Raft Settlement Log -->
-        <div class="lg:col-span-6 opvs-card rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
-          <div class="flex items-center justify-between text-[11px] font-mono-opvs uppercase tracking-[0.14em] text-[#888888]">
-            <span>OT-LAN RAFT SETTLEMENT LOG (6-LINE RING)</span>
-            <span class="text-[#00E676]">● DETERMINISTIC &lt;100ms</span>
-          </div>
-          <div
-            id="settlement-terminal"
-            class="flex-1 bg-black border border-[#1E1E1E] rounded-lg p-3.5 font-mono-opvs text-[11px] sm:text-xs leading-relaxed space-y-1.5 min-h-[144px]"
-          ></div>
-        </div>
       </div>
     </section>
 
@@ -1767,10 +1586,9 @@
          ======================================================================== -->
     <section id="panel-whitepaper" role="tabpanel" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7">
 
-      <div class="whitepaper-vault-frame rounded-2xl p-6 sm:p-10 lg:p-12 max-w-5xl mx-auto space-y-8">
+      <div class="whitepaper-vault-frame p-6 sm:p-10 lg:p-12 max-w-5xl mx-auto space-y-8">
 
-        <!-- Vault Header & Canonical Θ Seal -->
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-7 border-b border-[#222222]">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-7 border-b border-[#262626]">
           <div class="space-y-3">
             <div class="inline-flex items-center gap-2.5">
               <svg class="w-8 h-8 aspect-square text-white shrink-0" viewBox="0 0 200 200" aria-hidden="true">
@@ -1793,28 +1611,26 @@
             <button
               id="btn-download-spec-txt"
               type="button"
-              class="px-4 py-2.5 rounded-xl bg-[#121212] border border-[#2A2A2A] hover:border-[#00E5FF] text-white hover:text-[#00E5FF] font-display font-semibold text-xs tracking-[0.09em] uppercase transition-colors whitespace-nowrap"
+              class="px-4 py-2.5 bg-black border border-[#FFFFFF] hover:border-[#00E5FF] text-white hover:text-[#00E5FF] font-display font-semibold text-xs tracking-[0.09em] uppercase transition-colors whitespace-nowrap"
             >
               ⬇ DOWNLOAD .TXT SPEC
             </button>
             <button
               id="btn-print-whitepaper"
               type="button"
-              class="px-4 py-2.5 rounded-xl bg-white text-black hover:bg-[#00E5FF] font-display font-bold text-xs tracking-[0.09em] uppercase transition-colors whitespace-nowrap"
+              class="px-4 py-2.5 bg-white border border-white text-black hover:bg-[#00E5FF] hover:border-[#00E5FF] font-display font-bold text-xs tracking-[0.09em] uppercase transition-colors whitespace-nowrap"
             >
               🖨 EXPORT PDF / PRINT
             </button>
           </div>
         </div>
 
-        <!-- 3 Concise Protocol Badges -->
         <div class="flex flex-wrap items-center gap-2.5 font-mono-opvs text-[11px] uppercase tracking-[0.1em]">
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#00E5FF]/45 text-[#00E5FF]">● INT64 µOPVS DETERMINISM</span>
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#FF3B30]/45 text-[#FF3B30]">● ZERO-HALT SOFT BANKRUPTCY</span>
-          <span class="px-3 py-1.5 rounded-lg bg-black border border-[#00E676]/45 text-[#00E676]">● OT-LAN &lt;100ms RAFT CLOSURE</span>
+          <span class="px-3 py-1.5 bg-black border border-[#00E5FF] text-[#00E5FF]">■ INT64 µOPVS DETERMINISM</span>
+          <span class="px-3 py-1.5 bg-black border border-[#FF3B30] text-[#FF3B30]">■ ZERO-HALT SOFT BANKRUPTCY</span>
+          <span class="px-3 py-1.5 bg-black border border-[#00E676] text-[#00E676]">■ OT-LAN &lt;100ms RAFT CLOSURE</span>
         </div>
 
-        <!-- 1. Executive Abstract -->
         <div class="space-y-3">
           <h2 class="font-display font-bold text-lg sm:text-xl text-white tracking-wide uppercase">1. EXECUTIVE ABSTRACT</h2>
           <p class="text-sm sm:text-[15px] text-[#BFBFBF] leading-relaxed">
@@ -1822,20 +1638,19 @@
           </p>
         </div>
 
-        <!-- 2. 90-Day Closed-Site Deployment Protocol Table -->
         <div class="space-y-3">
           <h2 class="font-display font-bold text-lg sm:text-xl text-white tracking-wide uppercase">2. 90-DAY CLOSED-SITE DEPLOYMENT PROTOCOL</h2>
-          <div class="overflow-x-auto rounded-xl border border-[#222222]">
+          <div class="overflow-x-auto border border-[#262626]">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-black border-b border-[#222222] font-mono-opvs text-[11px] uppercase tracking-[0.12em] text-[#8A8A8A]">
+                <tr class="bg-black border-b border-[#262626] font-mono-opvs text-[11px] uppercase tracking-[0.12em] text-[#8A8A8A]">
                   <th class="py-3 px-4">Phase</th>
                   <th class="py-3 px-4">Window</th>
                   <th class="py-3 px-4">Operational Scope &amp; OT-LAN Integration</th>
                   <th class="py-3 px-4">Exit Gate Criterion</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#1E1E1E] text-xs sm:text-sm bg-[#050505]">
+              <tbody class="divide-y divide-[#262626] text-xs sm:text-sm bg-black">
                 <tr>
                   <td class="py-3.5 px-4 font-display font-bold text-white whitespace-nowrap">Phase 1 · Shadow Mode</td>
                   <td class="py-3.5 px-4 font-mono-opvs text-[#00E5FF] whitespace-nowrap">Days 1–15</td>
@@ -1865,7 +1680,6 @@
           </div>
         </div>
 
-        <!-- 3. Single Canonical Machine-Readable Survival Contract (application/opvs+json) -->
         <div id="whitepaper-json-section" class="space-y-3 scroll-mt-24">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -1877,17 +1691,16 @@
             <button
               id="btn-copy-robot-json"
               type="button"
-              class="no-print px-4 py-2 rounded-xl bg-[#0F1E18] border border-[#00E676]/50 hover:border-[#00E676] text-[#00E676] font-mono-opvs text-xs font-semibold transition-all self-start sm:self-auto"
+              class="no-print px-4 py-2 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-mono-opvs text-xs font-semibold transition-colors self-start sm:self-auto"
             >
               COPY ROBOT CONTEXT JSON
             </button>
           </div>
 
-          <pre id="robot-contract-json" class="bg-black border border-[#222222] rounded-xl p-4 sm:p-5 font-mono-opvs text-xs text-[#D4D4D4] overflow-x-auto leading-relaxed"></pre>
+          <pre id="robot-contract-json" class="bg-black border border-[#262626] p-4 sm:p-5 font-mono-opvs text-xs text-[#D4D4D4] overflow-x-auto leading-relaxed"></pre>
         </div>
 
-        <!-- Mandatory Trademark & Independence Notice (Exclusive to WHITEPAPER) -->
-        <footer class="pt-6 border-t border-[#222222] space-y-2">
+        <footer class="pt-6 border-t border-[#262626] space-y-2">
           <div class="font-mono-opvs text-[11px] uppercase tracking-[0.14em] text-[#8E8E8E]">MANDATORY TRADEMARK &amp; INDEPENDENCE NOTICE</div>
           <p class="text-xs text-[#888888] leading-relaxed">
             OPERAE VIS (<span class="font-mono-opvs text-[#B0B0B0]">operaevis.com</span> · OPVS v3.0) is an independent open protocol specification and thermodynamic governance research architecture authored by Canius (Antoine de Cagny). References to <strong>Boston Dynamics</strong>, <strong>Orbit</strong>, <strong>Spot</strong>, <strong>Stretch</strong>, <strong>Atlas</strong>, <strong>Google DeepMind</strong>, <strong>Gemini Robotics</strong>, <strong>Google Cloud</strong>, and <strong>Hyundai</strong> are cited strictly from public disclosures as reference platforms and target architectures, with <strong>zero partnership, affiliation, or endorsement</strong>. All trademarks belong to their respective owners.
@@ -1906,22 +1719,12 @@
     (() => {
       'use strict';
 
-      /* ------------------------------------------------------------------------
-         1. CONSTANTS, EXACT 200x200 CANONICAL Θ SVG HELPER & 16-ROBOT SEED
-         ------------------------------------------------------------------------ */
-      const MICRO = 1_000_000; // 1 OPVS = Θ1 = 1 kWh = 3.6 MJ = 1,000,000 µOPVS
+      const MICRO = 1_000_000;
 
-      /**
-       * Canonical 200x200 Geometric Theta inline SVG helper:
-       * Outer ring r="79" stroke-width="26", detached sharp-cornered horizontal bar x="61" y="89" 78x22 rx="0".
-       */
       function thetaSVG(sizeClass = 'w-[0.9em] h-[0.9em]', extraClass = '') {
         return `<svg class="theta-sym ${sizeClass} ${extraClass}" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26"/><rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor"/></svg>`;
       }
 
-      /**
-       * Formats exact signed integer micro-OPVS with canonical SVG Theta and open zeros.
-       */
       function formatThetaHTML(micro, opts = {}) {
         const {
           signed = false,
@@ -1963,56 +1766,14 @@
           .replace(/"/g, '&quot;');
       }
 
-      /* 5 Chromatic Governance States */
       const CHROMATIC_META = {
-        CYAN: {
-          key: 'CYAN',
-          label: 'CYAN OPTIMAL',
-          short: 'OPTIMAL',
-          hex: '#00E5FF',
-          vote: 1,
-          badgeBg: 'rgba(0, 229, 255, 0.12)',
-          badgeBorder: 'rgba(0, 229, 255, 0.45)'
-        },
-        GREEN: {
-          key: 'GREEN',
-          label: 'GREEN HEALTHY',
-          short: 'HEALTHY',
-          hex: '#00E676',
-          vote: 1,
-          badgeBg: 'rgba(0, 230, 118, 0.12)',
-          badgeBorder: 'rgba(0, 230, 118, 0.45)'
-        },
-        AMBER: {
-          key: 'AMBER',
-          label: 'AMBER WARM',
-          short: 'WARM',
-          hex: '#FFB300',
-          vote: 1,
-          badgeBg: 'rgba(255, 179, 0, 0.12)',
-          badgeBorder: 'rgba(255, 179, 0, 0.45)'
-        },
-        RED: {
-          key: 'RED',
-          label: 'RED SOFT BANKRUPTCY',
-          short: 'BANKRUPT',
-          hex: '#FF3B30',
-          vote: 0,
-          badgeBg: 'rgba(255, 59, 48, 0.14)',
-          badgeBorder: 'rgba(255, 59, 48, 0.55)'
-        },
-        GRAY: {
-          key: 'GRAY',
-          label: 'GRAY STANDBY',
-          short: 'STANDBY',
-          hex: '#525252',
-          vote: 0,
-          badgeBg: 'rgba(82, 82, 82, 0.18)',
-          badgeBorder: 'rgba(130, 130, 130, 0.40)'
-        }
+        CYAN:  { key: 'CYAN',  label: 'CYAN OPTIMAL',        short: 'OPTIMAL',  hex: '#00E5FF', vote: 1, badgeBg: '#000000', badgeBorder: '#00E5FF' },
+        GREEN: { key: 'GREEN', label: 'GREEN HEALTHY',       short: 'HEALTHY',  hex: '#00E676', vote: 1, badgeBg: '#000000', badgeBorder: '#00E676' },
+        AMBER: { key: 'AMBER', label: 'AMBER WARM',          short: 'WARM',     hex: '#FFB300', vote: 1, badgeBg: '#000000', badgeBorder: '#FFB300' },
+        RED:   { key: 'RED',   label: 'RED SOFT BANKRUPTCY', short: 'BANKRUPT', hex: '#FF3B30', vote: 0, badgeBg: '#000000', badgeBorder: '#FF3B30' },
+        GRAY:  { key: 'GRAY',  label: 'GRAY STANDBY',        short: 'STANDBY',  hex: '#525252', vote: 0, badgeBg: '#000000', badgeBorder: '#525252' }
       };
 
-      /* Canonical 16-Robot Seed Array: Exact Sum = Θ999 (999,000,000 µOPVS), 13/16 Active Votes */
       const CANONICAL_SEED = [
         { id: 'R01', bal: 98,  temp: 46, flux:  2.8, soc: 88, tauSq: 24.0, standby: false, role: 'Atlas 56-DoF Manipulator', policy: 'vla_gemini_3.4.2' },
         { id: 'R02', bal: 41,  temp: 68, flux: -0.6, soc: 51, tauSq: 38.5, standby: false, role: 'Heavy Chassis Carrier',    policy: 'vla_gemini_3.3.8' },
@@ -2032,15 +1793,12 @@
         { id: 'R16', bal: -2,  temp: 80, flux: -1.9, soc: 27, tauSq: 51.8, standby: false, role: 'Foundry Ingot Handler',    policy: 'vla_safe_rollback_1.0' }
       ];
 
-      /* ------------------------------------------------------------------------
-         2. APPLICATION STATE & THERMODYNAMIC ACCOUNTING ENGINE
-         ------------------------------------------------------------------------ */
       let robots = [];
       let selectedId = 'R01';
       let vlaTargetId = 'R03';
-      let activeTab = 'home';       // Default Landing View: HOME
-      let portalExpanded = false;   // Medium resting Θ emblem by default
-      let hudOverlayActive = false; // PURE by default
+      let activeTab = 'home';
+      let portalExpanded = false;
+      let hudOverlayActive = false;
       let activeStateFilter = null;
       let searchMatchedIds = null;
       let shiftCycle = 0;
@@ -2065,7 +1823,7 @@
           const y1 = (100 + Math.sin(rad) * r1).toFixed(2);
           const x2 = (100 + Math.cos(rad) * r2).toFixed(2);
           const y2 = (100 + Math.sin(rad) * r2).toFixed(2);
-          parts += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'rgba(0,229,255,0.55)' : 'rgba(255,255,255,0.22)'}" stroke-width="${isMajor ? '0.9' : '0.5'}" />`;
+          parts += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? 'rgba(0,229,255,0.65)' : 'rgba(255,255,255,0.28)'}" stroke-width="${isMajor ? '0.9' : '0.5'}" />`;
         }
         g.innerHTML = parts;
       }
@@ -2097,10 +1855,7 @@
 
       function nowTimestamp() {
         const d = new Date();
-        const hh = String(d.getHours()).padStart(2, '0');
-        const mm = String(d.getMinutes()).padStart(2, '0');
-        const ss = String(d.getSeconds()).padStart(2, '0');
-        return `${hh}:${mm}:${ss}`;
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
       }
 
       function pushLog(tag, tagColor, message) {
@@ -2109,9 +1864,6 @@
         renderTerminal();
       }
 
-      /**
-       * Chromatic Governance Precedence: GRAY -> RED -> AMBER -> CYAN -> GREEN
-       */
       function evaluateChromaticState(r) {
         if (r.standby === true) return CHROMATIC_META.GRAY;
         if (r.balanceMicro <= 0 || r.temp > 78) return CHROMATIC_META.RED;
@@ -2201,9 +1953,6 @@
         renderAll();
       }
 
-      /* ------------------------------------------------------------------------
-         3. HOME PORTAL EXPAND / COLLAPSE CHOREOGRAPHY
-         ------------------------------------------------------------------------ */
       function triggerIgnitionBurst() {
         const r1 = document.getElementById('ignition-ring-1');
         const r2 = document.getElementById('ignition-ring-2');
@@ -2268,9 +2017,6 @@
         document.getElementById('home-result-drawer').classList.add('hidden');
       }
 
-      /* ------------------------------------------------------------------------
-         4. PORTAL COMMAND PARSER, INSPECT LEDGER & CLAIM WAGE
-         ------------------------------------------------------------------------ */
       function parsePortalCommand(rawQuery) {
         const q = (rawQuery || '').trim().toUpperCase();
         if (!q) {
@@ -2345,7 +2091,7 @@
           if (!badge) return;
           badge.textContent = label;
           badge.style.color = color;
-          badge.style.borderColor = `${color}80`;
+          badge.style.borderColor = color;
         };
 
         if (parsed.mode === 'DEFAULT') {
@@ -2389,58 +2135,58 @@
                ${matchedList.map((u) => {
                  const ust = evaluateChromaticState(u);
                  const act = u.id === r.id;
-                 return `<button type="button" data-inspect-unit="${u.id}" class="px-2 py-0.5 font-mono-opvs text-[11px] border transition-colors ${act ? 'bg-[#161616] text-white font-bold' : 'bg-black text-[#9A9A9A] hover:text-white'}" style="border-color:${act ? ust.hex : '#222222'}">${u.id}</button>`;
+                 return `<button type="button" data-inspect-unit="${u.id}" class="px-2 py-0.5 font-mono-opvs text-[11px] bg-black border transition-colors ${act ? 'text-white font-bold' : 'text-[#9A9A9A] hover:text-white'}" style="border-color:${act ? ust.hex : '#262626'}">${u.id}</button>`;
                }).join('')}
              </div>`
           : '';
 
         const banner = payloadKg
-          ? `<div class="bg-[#06180F] border border-[#00E676]/45 px-3 py-2 font-mono-opvs text-xs text-[#00E676]">
+          ? `<div class="bg-black border border-[#00E676] px-3 py-2 font-mono-opvs text-xs text-[#00E676]">
                STAGED MISSION: ${payloadKg}KG LIFT → ${r.id} · Click <strong>CLAIM WAGE FOR ${r.id}</strong> to execute &amp; settle.
              </div>`
           : (unknownRaw
-            ? `<div class="bg-[#181105] border border-[#FFB300]/45 px-3 py-2 font-mono-opvs text-xs text-[#FFB300]">
+            ? `<div class="bg-black border border-[#FFB300] px-3 py-2 font-mono-opvs text-xs text-[#FFB300]">
                  No exact match for "${escapeHTML(unknownRaw)}" — displaying active node ${r.id}.
                </div>`
             : '');
 
         drawer.classList.remove('hidden');
         drawer.innerHTML = `
-          <div class="bg-[#090909]/95 backdrop-blur-md border border-[#00E5FF]/60 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-[0_18px_55px_rgba(0,0,0,0.95)]">
+          <div class="bg-black border-2 border-[#00E5FF] p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full" style="background:${st.hex}"></span>
+                <span class="w-2.5 h-2.5 inline-block" style="background:${st.hex}"></span>
                 <span class="font-display font-bold text-base text-white">${r.id} · ${r.role}</span>
-                <span class="font-mono-opvs text-xs px-2 py-0.5 bg-black border border-[#222222] text-[#BBBBBB]">${r.wallet}</span>
-                <span class="font-mono-opvs text-[11px] px-2 py-0.5 font-semibold" style="color:${st.hex}; background:${st.badgeBg}; border:1px solid ${st.badgeBorder}">${st.label} · ${st.vote}V</span>
+                <span class="font-mono-opvs text-xs px-2 py-0.5 bg-black border border-[#262626] text-[#BBBBBB]">${r.wallet}</span>
+                <span class="font-mono-opvs text-[11px] px-2 py-0.5 font-semibold" style="color:${st.hex}; background:#000000; border:1px solid ${st.hex}">${st.label} · ${st.vote}V</span>
               </div>
-              <button type="button" data-close-drawer="true" aria-label="Close inspection card" class="w-7 h-7 bg-black border border-[#2A2A2A] hover:border-[#00E5FF] font-mono-opvs text-sm text-[#AAAAAA] hover:text-white flex items-center justify-center">×</button>
+              <button type="button" data-close-drawer="true" aria-label="Close inspection card" class="w-7 h-7 bg-black border border-[#333333] hover:border-[#00E5FF] font-mono-opvs text-sm text-[#AAAAAA] hover:text-white flex items-center justify-center">×</button>
             </div>
 
             ${multiBar}
             ${banner}
 
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono-opvs text-xs">
-              <div class="p-2.5 bg-black border border-[#222222] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#777777]">EQUITY Y(t)</div>
                 <div class="text-white font-bold mt-0.5">${formatThetaHTML(r.balanceMicro, { decimals: 2, sizeClass: 'w-3 h-3' })}</div>
               </div>
-              <div class="p-2.5 bg-black border border-[#222222] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#777777]">BUFFER d_S</div>
                 <div class="font-bold mt-0.5" style="color:${dS <= 0 ? '#FF3B30' : '#00E5FF'}">${formatThetaHTML(Math.round(dS * MICRO), { signed: true, decimals: 1, sizeClass: 'w-3 h-3' })}</div>
                 <div class="text-[9px] text-[#666666]">Y_S ${yS.toFixed(1)}</div>
               </div>
-              <div class="p-2.5 bg-black border border-[#222222] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#777777]">PACK SoC</div>
                 <div class="text-white font-semibold mt-0.5">${Math.round(r.soc)}%</div>
                 <div class="text-[9px] text-[#666666]">5.0 kWh Pack</div>
               </div>
-              <div class="p-2.5 bg-black border border-[#222222] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#777777]">TORQUE τ² / TEMP</div>
                 <div class="font-semibold mt-0.5" style="color:${r.temp > 78 ? '#FF3B30' : r.temp > 65 ? '#FFB300' : '#FFFFFF'}">${r.tauSq.toFixed(1)} · ${r.temp}°C</div>
                 <div class="text-[9px] text-[#666666]">Limit 78°C</div>
               </div>
-              <div class="p-2.5 bg-black border border-[#222222] rounded-lg col-span-2 sm:col-span-1">
+              <div class="p-2.5 bg-black border border-[#262626] col-span-2 sm:col-span-1">
                 <div class="text-[10px] text-[#777777]">ED25519 KEY</div>
                 <div class="text-[#00E5FF] font-semibold mt-0.5 truncate">${r.pubkey.slice(8, 18)}…</div>
                 <div class="text-[9px] text-[#666666] truncate">${r.policy}</div>
@@ -2456,14 +2202,14 @@
                   type="button"
                   data-claim-unit="${r.id}"
                   data-claim-kg="${payloadKg || 36}"
-                  class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#00E5FF] to-[#00E676] text-black font-display font-bold text-xs tracking-[0.08em] uppercase hover:brightness-110 transition-all"
+                  class="px-3.5 py-1.5 bg-[#00E676] border border-[#00E676] hover:bg-[#00E5FF] hover:border-[#00E5FF] text-black font-display font-bold text-xs tracking-[0.08em] uppercase transition-colors"
                 >
                   CLAIM WAGE FOR ${r.id}
                 </button>
                 <button
                   type="button"
                   data-open-simulator="true"
-                  class="px-3.5 py-1.5 rounded-lg bg-[#111111] border border-[#00E676]/60 hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-xs tracking-[0.08em] uppercase transition-colors"
+                  class="px-3.5 py-1.5 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-xs tracking-[0.08em] uppercase transition-colors"
                 >
                   OPEN ${r.id} IN SIMULATOR →
                 </button>
@@ -2497,10 +2243,10 @@
 
           drawer.classList.remove('hidden');
           drawer.innerHTML = `
-            <div class="bg-[#090909]/95 backdrop-blur-md border border-[#00E5FF]/60 rounded-xl p-4 sm:p-5 space-y-3 shadow-[0_18px_55px_rgba(0,0,0,0.95)]">
+            <div class="bg-black border-2 border-[#00E5FF] p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono-opvs text-xs text-[#00E5FF] font-semibold">KIRCHHOFF SUBSTATION CLOSURE PROOF · BUSBAR #01</span>
-                <button type="button" data-close-drawer="true" aria-label="Close audit panel" class="w-7 h-7 bg-black border border-[#2A2A2A] hover:border-[#00E5FF] font-mono-opvs text-sm text-[#AAAAAA] hover:text-white flex items-center justify-center">×</button>
+                <button type="button" data-close-drawer="true" aria-label="Close audit panel" class="w-7 h-7 bg-black border border-[#333333] hover:border-[#00E5FF] font-mono-opvs text-sm text-[#AAAAAA] hover:text-white flex items-center justify-center">×</button>
               </div>
               <div class="font-mono-opvs text-xs sm:text-sm text-white">
                 η · E_substation = Σ ${thetaSVG('w-3 h-3')}_swap + ΔE_buffer + ε_drift → Residual:
@@ -2508,7 +2254,7 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono-opvs text-[11px] text-[#888888]">
                 <span>Rectifier Efficiency η = 0.964 · Settled Swaps: ${totalSwapsKwh} kWh · Quorum: ${activeVotes}/16</span>
-                <button type="button" data-open-simulator="true" class="px-3 py-1.5 rounded-lg bg-[#111111] border border-[#00E5FF]/60 hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-semibold transition-colors">
+                <button type="button" data-open-simulator="true" class="px-3 py-1.5 bg-black border border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-black font-semibold transition-colors">
                   OPEN LIVE OSCILLOSCOPE →
                 </button>
               </div>
@@ -2579,36 +2325,36 @@
         const drawer = document.getElementById('home-result-drawer');
         drawer.classList.remove('hidden');
         drawer.innerHTML = `
-          <div class="bg-[#05110A]/95 backdrop-blur-md border border-[#00E676]/70 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-[0_18px_55px_rgba(0,0,0,0.95)]">
+          <div class="bg-black border-2 border-[#00E676] p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded bg-[#00E676] text-black font-mono-opvs text-[11px] font-bold">EMBODIED PAYSLIP RECEIPT</span>
+                <span class="px-2.5 py-0.5 bg-[#00E676] text-black font-mono-opvs text-[11px] font-bold">EMBODIED PAYSLIP RECEIPT</span>
                 <span class="font-mono-opvs text-xs text-white font-semibold">${r.id} (${r.wallet})</span>
                 <span class="font-mono-opvs text-xs text-[#00E5FF]">NEW EQUITY: ${formatThetaHTML(r.balanceMicro, { decimals: 2, sizeClass: 'w-3 h-3' })}</span>
                 ${wokeFromStandby ? '<span class="font-mono-opvs text-[11px] text-[#00E676]">· AUTO-WOKE</span>' : ''}
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" data-open-simulator="true" class="px-3 py-1 rounded bg-[#00E676] hover:bg-[#00E5FF] text-black font-display font-bold text-xs tracking-[0.08em] uppercase transition-colors">
+                <button type="button" data-open-simulator="true" class="px-3 py-1 bg-[#00E676] hover:bg-[#00E5FF] text-black font-display font-bold text-xs tracking-[0.08em] uppercase transition-colors">
                   OPEN IN SIMULATOR →
                 </button>
-                <button type="button" data-close-drawer="true" aria-label="Close payslip" class="w-7 h-7 bg-black/80 border border-[#2A2A2A] hover:border-[#00E676] font-mono-opvs text-sm text-[#AAAAAA] hover:text-white flex items-center justify-center">×</button>
+                <button type="button" data-close-drawer="true" aria-label="Close payslip" class="w-7 h-7 bg-black border border-[#333333] hover:border-[#00E676] font-mono-opvs text-sm text-[#AAAAAA] hover:text-white flex items-center justify-center">×</button>
               </div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono-opvs text-xs">
-              <div class="p-2.5 bg-black/85 border border-[#1C2E24] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#7E998A]">GROSS WORK (${payloadKg}KG)</div>
                 <div class="text-[#00E676] font-semibold mt-0.5">${formatThetaHTML(grossMicro, { signed: true, decimals: 2, sizeClass: 'w-3 h-3' })}</div>
               </div>
-              <div class="p-2.5 bg-black/85 border border-[#1C2E24] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#7E998A]">BMS SWAP BURN</div>
                 <div class="text-[#00E5FF] font-semibold mt-0.5">${formatThetaHTML(-burnMicro, { signed: true, decimals: 2, sizeClass: 'w-3 h-3' })}</div>
               </div>
-              <div class="p-2.5 bg-black/85 border border-[#1C2E24] rounded-lg">
+              <div class="p-2.5 bg-black border border-[#262626]">
                 <div class="text-[10px] text-[#7E998A]">ARRHENIUS WEAR (${r.temp}°C)</div>
                 <div class="text-[#FFB300] font-semibold mt-0.5">${formatThetaHTML(-wearMicro, { signed: true, decimals: 2, sizeClass: 'w-3 h-3' })}</div>
               </div>
-              <div class="p-2.5 bg-black/90 border border-[#00E676]/55 rounded-lg">
+              <div class="p-2.5 bg-black border border-[#00E676]">
                 <div class="text-[10px] text-[#00E676]">NET SETTLED DELTA</div>
                 <div class="text-white font-bold mt-0.5">${formatThetaHTML(netMicro, { signed: true, decimals: 2, sizeClass: 'w-3 h-3' })}</div>
                 <div class="text-[10px] text-[#9EB8AA]">${netMicro >= 0 ? '+' : ''}${formatPlainInt(netMicro)} µOPVS</div>
@@ -2625,9 +2371,6 @@
         renderAll();
       }
 
-      /* ------------------------------------------------------------------------
-         5. RENDERING: FLEET HEADER, 1/3 INSPECTOR & 2/3 4×4 SQUIRCLE MATRIX
-         ------------------------------------------------------------------------ */
       function renderFleetHeaderAndSignalKey() {
         const totalMicro = robots.reduce((acc, r) => acc + r.balanceMicro, 0);
         const counts = { CYAN: 0, GREEN: 0, AMBER: 0, RED: 0, GRAY: 0 };
@@ -2644,39 +2387,35 @@
           ? String(Math.round(totalMicro / MICRO))
           : (totalMicro / MICRO).toFixed(1);
 
-        // Live sync HOME left readout & expanded HUD quorum strip
         document.getElementById('home-quorum-val').textContent = totalNumStr;
         const hudQ = document.getElementById('portal-hud-quorum');
         hudQ.textContent = `QUORUM ${activeVotes}/16`;
         hudQ.style.color = quorumHealthy ? '#00E676' : '#FF3B30';
 
-        // SIMULATOR Fleet Quorum Balance Header
         document.getElementById('fleet-quorum-balance').innerHTML = formatThetaHTML(totalMicro, {
-          sizeClass: 'w-5 h-5 mr-0.5'
+          sizeClass: 'w-4 h-4 mr-0.5'
         });
         document.getElementById('fleet-quorum-micro').textContent = `(${formatPlainInt(totalMicro)} µOPVS)`;
 
         const votesEl = document.getElementById('quorum-votes-badge');
         votesEl.textContent = `${activeVotes} / 16 QUORUM VOTES ACTIVE`;
         votesEl.className = quorumHealthy
-          ? 'px-3 py-1.5 rounded-lg bg-[#00E676]/10 border border-[#00E676]/45 text-[#00E676] font-mono-opvs text-[11px] font-semibold'
-          : 'px-3 py-1.5 rounded-lg bg-[#FF3B30]/12 border border-[#FF3B30]/50 text-[#FF3B30] font-mono-opvs text-[11px] font-semibold';
+          ? 'px-2.5 py-1 bg-black border border-[#00E676] text-[#00E676] font-mono-opvs text-[10px] font-semibold'
+          : 'px-2.5 py-1 bg-black border border-[#FF3B30] text-[#FF3B30] font-mono-opvs text-[10px] font-semibold';
 
-        document.getElementById('shift-cycle-badge').textContent = `Shift Cycle #${shiftCycle}`;
+        document.getElementById('shift-cycle-badge').textContent = `Shift #${shiftCycle}`;
 
-        // Promote VLA Policy Gate (>= 12/16 active votes)
         const promoteBtn = document.getElementById('btn-promote-vla');
         const promoteStatus = document.getElementById('promote-vla-status');
         promoteBtn.disabled = !quorumHealthy;
         if (quorumHealthy) {
-          promoteBtn.className = 'px-3 py-2.5 rounded-lg bg-[#0B1912] border border-[#00E676]/50 hover:border-[#00E676] text-[#00E676] font-display font-bold text-xs tracking-[0.08em] uppercase transition-all flex flex-col items-center justify-center leading-tight cursor-pointer';
+          promoteBtn.className = 'px-2 py-1.5 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors flex flex-col items-center justify-center leading-tight cursor-pointer';
           promoteStatus.textContent = `${activeVotes}/16 READY`;
         } else {
-          promoteBtn.className = 'px-3 py-2.5 rounded-lg bg-[#140B0B] border border-[#3A2020] text-[#775555] font-display font-bold text-xs tracking-[0.08em] uppercase transition-all flex flex-col items-center justify-center leading-tight cursor-not-allowed opacity-75';
+          promoteBtn.className = 'px-2 py-1.5 bg-black border border-[#3A2020] text-[#775555] font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors flex flex-col items-center justify-center leading-tight cursor-not-allowed opacity-75';
           promoteStatus.textContent = `LOCKED (${activeVotes}/16)`;
         }
 
-        // Clickable 5-State Signal Key Filter Bar
         const keyBar = document.getElementById('signal-key-bar');
         const order = ['CYAN', 'GREEN', 'AMBER', 'RED', 'GRAY'];
         keyBar.innerHTML = order.map((k) => {
@@ -2686,16 +2425,14 @@
             <button
               type="button"
               data-filter-state="${k}"
-              class="px-3 py-2 rounded-lg text-left transition-all border flex items-center justify-between gap-2 ${
-                isSel ? 'bg-[#151515]' : 'bg-[#060606] hover:bg-[#101010]'
-              }"
-              style="border-color: ${isSel ? meta.hex : '#222222'}"
+              class="px-2.5 py-1 text-left transition-colors bg-black flex items-center justify-between gap-2"
+              style="border: ${isSel ? '2px' : '1px'} solid ${isSel ? meta.hex : '#262626'}"
             >
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${meta.hex}"></span>
-                <span class="font-display font-bold text-xs tracking-wide truncate" style="color:${meta.hex}">${meta.short}</span>
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 shrink-0 inline-block" style="background:${meta.hex}"></span>
+                <span class="font-display font-bold text-[11px] tracking-wide truncate" style="color:${meta.hex}">${meta.short}</span>
               </span>
-              <span class="font-mono-opvs text-xs text-white font-semibold">${counts[k]}</span>
+              <span class="font-mono-opvs text-[11px] text-white font-semibold">${counts[k]}</span>
             </button>
           `;
         }).join('');
@@ -2704,24 +2441,20 @@
         const filterIndicator = document.getElementById('matrix-filter-indicator');
         if (activeStateFilter) {
           clearFilterBtn.classList.remove('hidden');
-          filterIndicator.textContent = `FILTER: ${CHROMATIC_META[activeStateFilter].label} (${counts[activeStateFilter]})`;
+          filterIndicator.textContent = `FILTER: ${CHROMATIC_META[activeStateFilter].short} (${counts[activeStateFilter]})`;
           filterIndicator.style.color = CHROMATIC_META[activeStateFilter].hex;
         } else if (searchMatchedIds && searchMatchedIds.size > 0) {
           clearFilterBtn.classList.remove('hidden');
-          filterIndicator.textContent = `QUERY MATCH: ${searchMatchedIds.size} UNIT(S)`;
+          filterIndicator.textContent = `MATCH: ${searchMatchedIds.size}`;
           filterIndicator.style.color = '#00E5FF';
         } else {
           clearFilterBtn.classList.add('hidden');
-          filterIndicator.textContent = 'ALL 16 CELLS LIVE';
+          filterIndicator.textContent = 'ALL 16 LIVE';
           filterIndicator.style.color = '#7A7A7A';
         }
       }
 
-      /**
-       * Renders 16 aspect-square squircle (border-radius: 20%) robot tiles:
-       * Top-left unit ID in state color, centered 72% canonical Θ glyph in live state color,
-       * bottom-center white Θ balance, and 2px solid #FFFFFF halo on selected robot.
-       */
+      /* Strict 90-degree adaptive tile layout: zero overlap at any viewport height */
       function renderOpusMatrix() {
         const grid = document.getElementById('opus-matrix-grid');
         grid.innerHTML = robots.map((r) => {
@@ -2737,28 +2470,25 @@
               type="button"
               role="gridcell"
               data-robot-id="${r.id}"
-              class="robot-tile-card relative w-full p-2 sm:p-3 flex flex-col items-center justify-center focus:outline-none ${
+              class="robot-tile-card relative w-full p-1.5 sm:p-2 flex flex-col justify-between items-center focus:outline-none overflow-hidden ${
                 isSelected ? 'is-selected' : ''
               } ${dimmed ? 'opacity-25' : 'opacity-100'} ${isRescuePulse ? 'cell-rescue-pulse' : ''}"
             >
-              <!-- Top-left unit ID in live state color -->
-              <span
-                class="absolute top-[8%] left-[10%] font-display font-bold text-[11px] sm:text-sm tracking-[0.04em] leading-none"
-                style="color:${st.hex}"
-              >${r.id}</span>
+              <div class="w-full flex items-center justify-between leading-none shrink-0">
+                <span class="font-display font-bold text-[11px] xl:text-xs tracking-[0.04em]" style="color:${st.hex}">${r.id}</span>
+                <span class="font-mono-opvs text-[9px] text-[#777777] hidden sm:inline">${r.temp}°C</span>
+              </div>
 
-              <!-- Centered 72% Canonical 200x200 Θ Glyph in live state color -->
-              <div class="w-[72%] h-[72%] aspect-square flex items-center justify-center" style="color:${st.hex}">
-                <svg class="w-full h-full aspect-square" viewBox="0 0 200 200" aria-hidden="true">
+              <div class="flex-1 min-h-0 w-full flex items-center justify-center py-0.5" style="color:${st.hex}">
+                <svg class="h-full max-h-[54px] xl:max-h-[68px] w-auto aspect-square" viewBox="0 0 200 200" aria-hidden="true">
                   <circle cx="100" cy="100" r="79" fill="none" stroke="currentColor" stroke-width="26" />
                   <rect x="61" y="89" width="78" height="22" rx="0" fill="currentColor" />
                 </svg>
               </div>
 
-              <!-- Bottom-center white Θ balance readout -->
-              <span class="absolute bottom-[6%] left-1/2 -translate-x-1/2 font-mono-opvs font-semibold text-[10px] sm:text-xs text-white whitespace-nowrap leading-none">
-                ${formatThetaHTML(r.balanceMicro, { sizeClass: 'w-2.5 h-2.5 sm:w-3 sm:h-3', spaceAfter: true })}
-              </span>
+              <div class="w-full text-center font-mono-opvs font-semibold text-[10px] xl:text-xs text-white whitespace-nowrap leading-none shrink-0">
+                ${formatThetaHTML(r.balanceMicro, { sizeClass: 'w-2.5 h-2.5', spaceAfter: true })}
+              </div>
             </button>
           `;
         }).join('');
@@ -2777,17 +2507,17 @@
         polEl.textContent = r.policy;
         const isRollback = r.policy === 'vla_safe_rollback_1.0' || r.policy.includes('rollback');
         polEl.style.color = isRollback ? '#FF3B30' : '#00E5FF';
-        polEl.style.borderColor = isRollback ? 'rgba(255, 59, 48, 0.5)' : '#222222';
+        polEl.style.borderColor = isRollback ? '#FF3B30' : '#262626';
 
         const pill = document.getElementById('insp-status-pill');
         pill.textContent = `${st.short} · ${st.vote} ${st.vote === 1 ? 'VOTE' : 'VOTES'}`;
         pill.style.color = st.hex;
-        pill.style.backgroundColor = st.badgeBg;
+        pill.style.backgroundColor = '#000000';
         pill.style.border = `1px solid ${st.badgeBorder}`;
 
         document.getElementById('insp-theta-bal').innerHTML = formatThetaHTML(r.balanceMicro, {
           decimals: 2,
-          sizeClass: 'w-5 h-5 mr-0.5'
+          sizeClass: 'w-4 h-4 mr-0.5'
         });
 
         const kwh = r.balanceMicro / MICRO;
@@ -2803,28 +2533,28 @@
 
         const effectiveFlux = r.standby ? 0 : r.fluxMicro;
         const fluxEl = document.getElementById('insp-flux-val');
-        fluxEl.innerHTML = `${formatThetaHTML(effectiveFlux, { signed: true, decimals: 1, sizeClass: 'w-4 h-4' })} <span class="text-sm text-[#BDBDBD] font-normal">/ 4h</span>`;
+        fluxEl.innerHTML = `${formatThetaHTML(effectiveFlux, { signed: true, decimals: 1, sizeClass: 'w-3.5 h-3.5' })} <span class="text-[11px] text-[#9E9E9E] font-normal">/4h</span>`;
         fluxEl.style.color = effectiveFlux > 0 ? '#00E676' : effectiveFlux < 0 ? '#FF3B30' : '#FFFFFF';
 
         const tempEl = document.getElementById('insp-temp-val');
         tempEl.textContent = `${r.temp}°C`;
         tempEl.style.color = r.temp > 78 ? '#FF3B30' : r.temp > 65 ? '#FFB300' : '#FFFFFF';
         document.getElementById('insp-temp-note').textContent =
-          r.standby ? 'Cold Bay Contactor Open' :
-          r.temp > 78 ? 'Arrhenius Surge · Rollback Active' :
-          r.temp > 65 ? 'Warm Conservation Throttling' : 'Nominal Stator Winding';
+          r.standby ? 'Cold Bay Open' :
+          r.temp > 78 ? 'Rollback Active' :
+          r.temp > 65 ? 'Warm Throttling' : 'Nominal Winding';
 
         const dsMicro = Math.round(dS * MICRO);
         const dsEl = document.getElementById('insp-ds-val');
-        dsEl.innerHTML = formatThetaHTML(dsMicro, { signed: true, decimals: 1, sizeClass: 'w-4 h-4' });
+        dsEl.innerHTML = formatThetaHTML(dsMicro, { signed: true, decimals: 1, sizeClass: 'w-3.5 h-3.5' });
         dsEl.style.color = dS <= 0 ? '#FF3B30' : dS < 18 ? '#FFB300' : '#FFFFFF';
 
         const peerAbs = (Math.abs(r.peerLiabilityMicro) / MICRO).toFixed(1);
         const peerStr = r.peerLiabilityMicro > 0
-          ? `Peer Liability L: +${peerAbs} OPVS`
+          ? `L:+${peerAbs}`
           : r.peerLiabilityMicro < 0
-            ? `M2M Credit Lent: ${peerAbs} OPVS`
-            : 'Peer L: 0.0';
+            ? `Lent:${peerAbs}`
+            : 'L:0.0';
         document.getElementById('insp-tau-liability').textContent = `τ² ${r.tauSq.toFixed(1)} · ${peerStr}`;
 
         document.getElementById('unit-btn-standby').textContent = r.standby ? 'WAKE UNIT' : 'STANDBY / WAKE';
@@ -2836,7 +2566,7 @@
           const safeMsg = escapeHTML(entry.message).replace(/\{THETA\}/g, thetaSVG('w-2.5 h-2.5'));
           const plainTitle = entry.message.replace(/\{THETA\}/g, 'OPVS ');
           return `
-            <div class="flex items-start gap-2 truncate">
+            <div class="flex items-center gap-1.5 truncate">
               <span class="text-[#666666] shrink-0">[${entry.ts}]</span>
               <span class="font-semibold shrink-0" style="color:${entry.tagColor}">[${entry.tag}]</span>
               <span class="text-[#CCCCCC] truncate" title="${escapeHTML(plainTitle)}">${safeMsg}</span>
@@ -2845,14 +2575,11 @@
         }).join('');
       }
 
-      /* ------------------------------------------------------------------------
-         6. VIEW 2 (ATLAS X DEEP MIND): INTERACTIVE VLA CHECKPOINT DISPATCHER
-         ------------------------------------------------------------------------ */
       function renderVlaUnitDropdown() {
         const target = getRobot(vlaTargetId);
         const targetSt = evaluateChromaticState(target);
         document.getElementById('vla-unit-trigger-label').innerHTML = `
-          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${targetSt.hex}"></span>
+          <span class="w-2.5 h-2.5 shrink-0 inline-block" style="background:${targetSt.hex}"></span>
           <span class="font-bold text-white">${target.id}</span>
           <span class="text-[#8E8E8E]">· ${target.role} ·</span>
           <span style="color:${targetSt.hex}">${formatThetaHTML(target.balanceMicro, { sizeClass: 'w-3 h-3' })} (${target.temp}°C)</span>
@@ -2867,10 +2594,10 @@
               role="option"
               aria-selected="${isCur}"
               data-vla-select="${r.id}"
-              class="w-full px-4 py-2.5 text-left font-mono-opvs text-xs flex items-center justify-between hover:bg-[#141414] transition-colors ${isCur ? 'bg-[#121212]' : ''}"
+              class="w-full px-4 py-2.5 text-left font-mono-opvs text-xs flex items-center justify-between bg-black hover:bg-[#141414] transition-colors ${isCur ? 'border-l-2 border-l-[#00E5FF]' : ''}"
             >
               <span class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full" style="background:${st.hex}"></span>
+                <span class="w-2 h-2 inline-block" style="background:${st.hex}"></span>
                 <span class="text-white font-semibold">${r.id}</span>
                 <span class="text-[#8A8A8A]">${r.role}</span>
               </span>
@@ -2893,22 +2620,19 @@
 
         let verdict = 'PROMOTE CHECKPOINT';
         let verdictColor = '#00E676';
-        let verdictBg = 'rgba(0, 230, 118, 0.12)';
         let desc = 'Positive thermodynamic surplus inside cool geodesic winding envelope. Checkpoint eligible for fleet-wide Raft promotion.';
 
         if (netMicro < 0 || windingTemp > 78) {
           verdict = 'ZOMBIE HELIX QUARANTINE + ROLLBACK';
           verdictColor = '#FF3B30';
-          verdictBg = 'rgba(255, 59, 48, 0.14)';
           desc = 'Policy destroys more kilowatt-hour & stator insulation value than it earns (or breaches 78°C ceiling). VLA checkpoint quarantined; safe solvent rollback enforced.';
         } else if (netMicro < 1_500_000 || windingTemp > 65) {
           verdict = 'CONSERVE TORQUE';
           verdictColor = '#FFB300';
-          verdictBg = 'rgba(255, 179, 0, 0.14)';
           desc = 'Thin net energy margin or elevated 66–78°C winding temperature. Execute with −18% peak joint torque cap and geodesic trajectory smoothing.';
         }
 
-        return { grossMicro, burnMicro, wearMicro, netMicro, windingTemp, swapKwh, impliedTauSq, verdict, verdictColor, verdictBg, desc };
+        return { grossMicro, burnMicro, wearMicro, netMicro, windingTemp, swapKwh, impliedTauSq, verdict, verdictColor, desc };
       }
 
       function renderVlaDispatcher() {
@@ -2932,8 +2656,8 @@
         const badge = document.getElementById('vla-verdict-badge');
         badge.textContent = st.verdict;
         badge.style.color = st.verdictColor;
-        badge.style.backgroundColor = st.verdictBg;
-        badge.style.border = `1px solid ${st.verdictColor}66`;
+        badge.style.backgroundColor = '#000000';
+        badge.style.border = `1px solid ${st.verdictColor}`;
 
         document.getElementById('vla-verdict-desc').textContent = st.desc;
       }
@@ -2946,9 +2670,6 @@
         updateSyntaxFeedback();
       }
 
-      /* ------------------------------------------------------------------------
-         7. QUORUM GOVERNANCE, MANHATTAN=1 M2M PEER RESCUE & SHIFT ENGINE
-         ------------------------------------------------------------------------ */
       function stepFourHourShift() {
         shiftCycle++;
         let rollbackCount = 0;
@@ -3038,7 +2759,6 @@
           return;
         }
 
-        // Prioritize adjacent Manhattan-distance = 1 Cyan Optimal neighbors
         const adjacentCyan = allCyan
           .filter((r) => Math.abs(r.row - borrower.row) + Math.abs(r.col - borrower.col) === 1)
           .sort((a, b) => b.balanceMicro - a.balanceMicro);
@@ -3081,9 +2801,6 @@
         renderAll();
       }
 
-      /* ------------------------------------------------------------------------
-         8. LIVE HTML5 CANVAS KIRCHHOFF SUBSTATION OSCILLOSCOPE
-         ------------------------------------------------------------------------ */
       const canvas = document.getElementById('kirchhoff-canvas');
       const ctx = canvas.getContext('2d');
       let wavePhase = 0;
@@ -3091,10 +2808,10 @@
       function resizeKirchhoffCanvas() {
         if (!canvas || !canvas.parentElement) return;
         const rect = canvas.parentElement.getBoundingClientRect();
-        if (rect.width === 0) return;
+        if (rect.width === 0 || rect.height === 0) return;
         const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.max(240, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(110, Math.floor(rect.height * dpr));
+        canvas.width = Math.max(200, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(70, Math.floor(rect.height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
@@ -3103,14 +2820,14 @@
         const btn = document.getElementById('btn-test-drift');
         if (driftTestActive) {
           readout.textContent = 'ε_drift: +0.482 kWh · ANOMALY';
-          readout.className = 'font-mono-opvs text-[11px] px-2.5 py-1 rounded bg-[#FF3B30]/15 border border-[#FF3B30]/50 text-[#FF3B30]';
+          readout.className = 'font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#FF3B30] text-[#FF3B30]';
           btn.textContent = 'CLEAR DRIFT';
-          btn.className = 'font-mono-opvs text-[11px] px-2.5 py-1 rounded bg-[#FF3B30] text-black font-semibold transition-colors';
+          btn.className = 'font-mono-opvs text-[10px] px-2 py-0.5 bg-[#FF3B30] border border-[#FF3B30] text-black font-semibold transition-colors';
         } else {
           readout.textContent = 'ε_drift: +0.002 kWh';
-          readout.className = 'font-mono-opvs text-[11px] px-2.5 py-1 rounded bg-[#00E676]/10 border border-[#00E676]/35 text-[#00E676]';
+          readout.className = 'font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#00E676] text-[#00E676]';
           btn.textContent = 'TEST DRIFT';
-          btn.className = 'font-mono-opvs text-[11px] px-2.5 py-1 rounded bg-[#141414] border border-[#222222] hover:border-[#FF3B30] text-[#CCCCCC] hover:text-[#FF3B30] transition-colors';
+          btn.className = 'font-mono-opvs text-[10px] px-2 py-0.5 bg-black border border-[#333333] hover:border-[#FF3B30] text-[#CCCCCC] hover:text-[#FF3B30] transition-colors';
         }
       }
 
@@ -3123,43 +2840,42 @@
           ctx.fillStyle = '#000000';
           ctx.fillRect(0, 0, w, h);
 
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.strokeStyle = '#141414';
           ctx.lineWidth = 1;
           ctx.beginPath();
-          for (let x = 0; x < w; x += 28) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
-          for (let y = 0; y < h; y += 28) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+          for (let x = 0; x < w; x += 26) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+          for (let y = 0; y < h; y += 22) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
           ctx.stroke();
 
-          const midY = h * 0.54;
-          const ampBase = 18 + scopeEnergyImpulse * 16;
+          const midY = h * 0.52;
+          const ampBase = Math.min(h * 0.24, 12 + scopeEnergyImpulse * 9);
+          const harmonic = Math.min(h * 0.08, 4.5);
 
-          // Cyan Waveform: Rectifier-adjusted Substation Intake (η · E_substation)
           ctx.beginPath();
           ctx.strokeStyle = '#00E5FF';
-          ctx.lineWidth = 2;
-          for (let x = 0; x <= w; x += 3) {
-            const t = (x / w) * Math.PI * 5 + wavePhase;
-            const y = midY - Math.sin(t) * ampBase - Math.cos(t * 2.3) * 6 - (driftTestActive ? 15 + Math.sin(t * 3.7) * 5 : 0);
-            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-
-          // Green Waveform: Settled Swaps + Stationary BMS Buffer (Σ Θ_swap + ΔE_buffer)
-          ctx.beginPath();
-          ctx.strokeStyle = '#00E676';
           ctx.lineWidth = 1.8;
           for (let x = 0; x <= w; x += 3) {
             const t = (x / w) * Math.PI * 5 + wavePhase;
-            const y = midY - Math.sin(t - (driftTestActive ? 0.45 : 0.03)) * ampBase - Math.cos(t * 2.3) * 6 + (driftTestActive ? 8 : 1.2);
+            const y = midY - Math.sin(t) * ampBase - Math.cos(t * 2.3) * harmonic - (driftTestActive ? h * 0.14 + Math.sin(t * 3.7) * 3 : 0);
             if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.stroke();
 
-          ctx.font = "500 10px 'OPVS Zero', 'JetBrains Mono', monospace";
+          ctx.beginPath();
+          ctx.strokeStyle = '#00E676';
+          ctx.lineWidth = 1.6;
+          for (let x = 0; x <= w; x += 3) {
+            const t = (x / w) * Math.PI * 5 + wavePhase;
+            const y = midY - Math.sin(t - (driftTestActive ? 0.45 : 0.03)) * ampBase - Math.cos(t * 2.3) * harmonic + (driftTestActive ? h * 0.08 : 1.0);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.font = "500 9.5px 'OPVS Zero', 'JetBrains Mono', monospace";
           ctx.fillStyle = '#707070';
-          ctx.fillText('BUSBAR 480VAC · η=0.964', 10, 16);
+          ctx.fillText('BUSBAR 480VAC · η=0.964', 8, 13);
           ctx.fillStyle = driftTestActive ? '#FF3B30' : '#00E676';
-          ctx.fillText(driftTestActive ? 'CLOSURE ALERT: TAP DIVERGENCE > 0.40 kWh' : 'KIRCHHOFF CONSERVATION LOCKED (100.0%)', 10, h - 10);
+          ctx.fillText(driftTestActive ? 'CLOSURE ALERT: TAP DIVERGENCE > 0.40 kWh' : 'KIRCHHOFF CONSERVATION LOCKED (100.0%)', 8, h - 7);
 
           wavePhase += 0.045;
           scopeEnergyImpulse = Math.max(0, scopeEnergyImpulse * 0.96 - 0.002);
@@ -3167,9 +2883,6 @@
         requestAnimationFrame(drawKirchhoffScope);
       }
 
-      /* ------------------------------------------------------------------------
-         9. TAB ROUTING, 100% ENGLISH JSON CONTRACT, CLIPBOARD & EVENT WIRING
-         ------------------------------------------------------------------------ */
       const ROBOT_CONTRACT_RAW = JSON.stringify({
         protocol: 'OPVS/3.0',
         mime_type: 'application/opvs+json',
@@ -3233,6 +2946,8 @@
           if (el) el.classList.toggle('hidden', key !== tabName);
         });
 
+        document.body.classList.toggle('lg:overflow-hidden', tabName === 'simulator');
+
         if (tabName !== 'home') {
           document.getElementById('home-result-drawer').classList.add('hidden');
         }
@@ -3247,6 +2962,7 @@
         });
 
         if (tabName === 'simulator') {
+          window.scrollTo({ top: 0, behavior: 'instant' });
           requestAnimationFrame(resizeKirchhoffCanvas);
         }
       }
@@ -3307,24 +3023,17 @@
       }
 
       function bindEvents() {
-        // Brand Lockup: return to HOME, or collapse expanded portal if already on HOME
         document.getElementById('brand-home-btn').addEventListener('click', () => {
-          if (activeTab === 'home') {
-            collapsePortal();
-          } else {
-            switchTab('home');
-          }
+          if (activeTab === 'home') collapsePortal();
+          else switchTab('home');
         });
 
-        // 4-Tab Navigation
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
         });
 
-        // HOME: Left "Θ 999" Readout jumps to SIMULATOR
         document.getElementById('home-quorum-jump').addEventListener('click', () => switchTab('simulator'));
 
-        // HOME: Minimalist PURE / HUD Toggle
         document.getElementById('btn-pure-hud-toggle').addEventListener('click', () => {
           hudOverlayActive = !hudOverlayActive;
           document.getElementById('panel-home').classList.toggle('hud-active', hudOverlayActive);
@@ -3332,7 +3041,6 @@
           document.getElementById('lbl-mode-hud').className = hudOverlayActive ? 'text-[#00E5FF] font-bold' : 'text-[#6E6E6E]';
         });
 
-        // HOME: Click Medium Θ Emblem to Expand Colossal Portal
         const shell = document.getElementById('portal-ring-shell');
         shell.addEventListener('click', (e) => {
           if (!portalExpanded) {
@@ -3347,14 +3055,12 @@
           }
         });
 
-        // HOME: Backdrop & [ESC] CLOSE
         document.getElementById('portal-backdrop').addEventListener('click', collapsePortal);
         document.getElementById('portal-btn-collapse').addEventListener('click', (e) => {
           e.stopPropagation();
           collapsePortal();
         });
 
-        // HOME: Monospace Code Input
         const codeInput = document.getElementById('portal-code-input');
         codeInput.addEventListener('input', updateSyntaxFeedback);
         codeInput.addEventListener('keydown', (e) => {
@@ -3375,7 +3081,6 @@
           codeInput.focus();
         });
 
-        // HOME: Action Buttons & 5 Quick-Query Chips
         document.getElementById('portal-btn-inspect').addEventListener('click', (e) => {
           e.stopPropagation();
           executePortalInspect();
@@ -3394,7 +3099,6 @@
           });
         });
 
-        // HOME: Floating Drawer Delegated Actions
         document.getElementById('home-result-drawer').addEventListener('click', (e) => {
           if (e.target.closest('[data-close-drawer]')) {
             document.getElementById('home-result-drawer').classList.add('hidden');
@@ -3415,7 +3119,6 @@
           }
         });
 
-        // SIMULATOR: 4×4 Squircle Matrix & 5-State Signal Key Clicks
         document.getElementById('panel-simulator').addEventListener('click', (e) => {
           const tile = e.target.closest('[data-robot-id]');
           if (tile) {
@@ -3437,7 +3140,6 @@
           renderAll();
         });
 
-        // SIMULATOR: 6 Quorum Governance Controls
         document.getElementById('btn-promote-vla').addEventListener('click', executePromoteVlaPolicy);
         document.getElementById('btn-peer-rescue').addEventListener('click', executePeerRescue);
         document.getElementById('btn-step-shift').addEventListener('click', stepFourHourShift);
@@ -3449,13 +3151,13 @@
             clearInterval(autoShiftTimer);
             autoShiftTimer = null;
             autoBtn.textContent = '▶ AUTO-SHIFT';
-            autoBtn.className = 'px-3 py-2.5 rounded-lg bg-[#111111] border border-[#222222] hover:border-[#00E676] text-white font-display font-bold text-xs tracking-[0.08em] uppercase transition-all';
+            autoBtn.className = 'px-2 py-1.5 bg-black border border-[#333333] hover:border-[#00E676] text-white hover:text-[#00E676] font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors';
             pushLog('AUTO', '#8E8E8E', 'Paused autonomous shift clock');
           } else {
             stepFourHourShift();
             autoShiftTimer = setInterval(stepFourHourShift, 2200);
             autoBtn.textContent = '⏸ PAUSE SHIFT';
-            autoBtn.className = 'px-3 py-2.5 rounded-lg bg-[#0C1D14] border border-[#00E676] text-[#00E676] font-display font-bold text-xs tracking-[0.08em] uppercase transition-all';
+            autoBtn.className = 'px-2 py-1.5 bg-[#00E676] border border-[#00E676] text-black font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors';
           }
         });
 
@@ -3464,14 +3166,13 @@
             clearInterval(autoShiftTimer);
             autoShiftTimer = null;
             autoBtn.textContent = '▶ AUTO-SHIFT';
-            autoBtn.className = 'px-3 py-2.5 rounded-lg bg-[#111111] border border-[#222222] hover:border-[#00E676] text-white font-display font-bold text-xs tracking-[0.08em] uppercase transition-all';
+            autoBtn.className = 'px-2 py-1.5 bg-black border border-[#333333] hover:border-[#00E676] text-white hover:text-[#00E676] font-display font-bold text-[11px] tracking-[0.07em] uppercase transition-colors';
           }
           document.getElementById('home-result-drawer').classList.add('hidden');
           document.getElementById('vla-dispatch-feedback').classList.add('hidden');
           initFleetState(true);
         });
 
-        // SIMULATOR: 2×2 Human-on-the-Loop Interventions
         document.getElementById('unit-btn-reward').addEventListener('click', () => {
           const r = getRobot(selectedId);
           if (r.standby) { r.standby = false; r.temp = 38; r.tauSq = 24.0; }
@@ -3522,7 +3223,6 @@
           renderAll();
         });
 
-        // SIMULATOR: Kirchhoff Test Drift Toggle
         document.getElementById('btn-test-drift').addEventListener('click', () => {
           driftTestActive = !driftTestActive;
           updateDriftButtonUI();
@@ -3533,7 +3233,6 @@
           }
         });
 
-        // ATLAS X DEEP MIND: Custom Target Unit Dropdown & VLA Sliders
         const ddTrigger = document.getElementById('vla-unit-trigger');
         const ddList = document.getElementById('vla-unit-listbox');
 
@@ -3559,7 +3258,6 @@
           document.getElementById(id).addEventListener('input', renderVlaDispatcher);
         });
 
-        // ATLAS X DEEP MIND: Dispatch & Settle on Target Unit (Resolved Complete Handler)
         document.getElementById('btn-dispatch-vla-mission').addEventListener('click', () => {
           const r = getRobot(vlaTargetId);
           const calc = computeVlaDispatcherState();
@@ -3580,8 +3278,8 @@
           const stAfter = evaluateChromaticState(r);
           const fb = document.getElementById('vla-dispatch-feedback');
           fb.classList.remove('hidden');
-          fb.style.borderColor = `${calc.verdictColor}88`;
-          fb.style.backgroundColor = calc.netMicro >= 0 && calc.windingTemp <= 78 ? '#07160F' : '#180909';
+          fb.style.borderColor = calc.verdictColor;
+          fb.style.backgroundColor = '#000000';
           fb.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold" style="color:${calc.verdictColor}">
@@ -3598,7 +3296,7 @@
               <button
                 type="button"
                 data-inspect-dispatched="${r.id}"
-                class="px-3 py-1.5 rounded-lg bg-black border border-[#00E676]/60 hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[11px] tracking-[0.08em] uppercase transition-colors"
+                class="px-3 py-1.5 bg-black border border-[#00E676] hover:bg-[#00E676] text-[#00E676] hover:text-black font-display font-bold text-[11px] tracking-[0.08em] uppercase transition-colors"
               >
                 INSPECT ${r.id} IN SIMULATOR →
               </button>
@@ -3617,7 +3315,6 @@
           }
         });
 
-        // ATLAS X DEEP MIND -> WHITEPAPER JSON Contract Jump
         document.getElementById('btn-jump-whitepaper-json').addEventListener('click', () => {
           switchTab('whitepaper');
           requestAnimationFrame(() => {
@@ -3626,7 +3323,6 @@
           });
         });
 
-        // WHITEPAPER: .TXT Spec Download, Print PDF, Copy JSON
         document.getElementById('btn-download-spec-txt').addEventListener('click', () => {
           const blob = new Blob([buildPlainTextSpec()], { type: 'text/plain;charset=utf-8' });
           const url = URL.createObjectURL(blob);
@@ -3653,7 +3349,6 @@
           }, 1800);
         });
 
-        // Global Keyboard Shortcuts: '/' expands & focuses Code Bar, 'Escape' collapses cleanly
         document.addEventListener('keydown', (e) => {
           const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
           const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
@@ -3689,9 +3384,6 @@
         window.addEventListener('resize', resizeKirchhoffCanvas);
       }
 
-      /* ------------------------------------------------------------------------
-         10. BOOTSTRAP ON WINDOW LOAD
-         ------------------------------------------------------------------------ */
       window.onload = function () {
         buildPortalHudTicks();
         renderHighlightedRobotContract();
